@@ -616,7 +616,8 @@
     "porque": "El movimiento descompuesto en el lienzo",
     "ubicacion": "Buffalo AKG Art Museum",
     "dominioPublico": false,
-    "imagen": null
+    "imagen": null,
+    "mostrarImagen": true
   },
   {
     "slug": "el-arbol-gris-mondrian",
