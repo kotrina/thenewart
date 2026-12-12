@@ -41,7 +41,7 @@ Los textos de cada capítulo de la portada los redactó Claude y Raúl los dio p
 
 ## Pendiente
 
-1. Descargar la obra que falta: *La montaña Sainte-Victoire* de Cézanne (`la-montana-sainte-victoire-cezanne`, versión de 1902–04 del Philadelphia Museum of Art). Hasta entonces, el capítulo de Cézanne de la portada usa una imagen provisional. (*El talismán* ya está: lo aportó Raúl, a 500 px de ancho; si se quiere más resolución, se puede bajar de Wikimedia.)
+1. Descargar la obra que falta: *La montaña Sainte-Victoire* de Cézanne (`la-montana-sainte-victoire-cezanne`, versión de 1902–04 del Philadelphia Museum of Art). Hasta entonces, el capítulo de Cézanne de la portada usa una imagen provisional. (*El talismán* ya está, en alta resolución: lo aportó Raúl.)
 2. Comprobar que funcionan los enlaces al MoMA (*Les Demoiselles d'Avignon*) y al SFMOMA (*Mujer con sombrero*) de los marcos de obras protegidas.
 3. Dar más contraste al texto de `.protected-frame` sobre los fondos claros.
 4. Pulir la portada según lo que indique Raúl.
