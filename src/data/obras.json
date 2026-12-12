@@ -553,7 +553,8 @@
     "porque": "El cuadro que hizo hablar de «cubos»",
     "ubicacion": "Kunstmuseum Bern",
     "dominioPublico": false,
-    "imagen": null
+    "imagen": null,
+    "mostrarImagen": true
   },
   {
     "slug": "retrato-de-ambroise-vollard-picasso",
