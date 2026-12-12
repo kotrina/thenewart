@@ -689,7 +689,8 @@
     "porque": "Cubismo en movimiento; escándalo del Armory Show de 1913",
     "ubicacion": "Philadelphia Museum of Art",
     "dominioPublico": false,
-    "imagen": null
+    "imagen": null,
+    "mostrarImagen": true
   },
   {
     "slug": "la-fuente-duchamp",
