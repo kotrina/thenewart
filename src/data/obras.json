@@ -503,7 +503,8 @@
     "porque": "Londres en colores imposibles",
     "ubicacion": "National Gallery of Art, Washington",
     "dominioPublico": false,
-    "imagen": null
+    "imagen": null,
+    "mostrarImagen": true
   },
   {
     "slug": "calle-dresde-kirchner",
