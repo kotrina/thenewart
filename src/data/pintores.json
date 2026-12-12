@@ -1,0 +1,380 @@
+[
+  {
+    "slug": "ingres",
+    "nombre": "Ingres",
+    "vida": "1780–1867",
+    "nacionalidad": "Francés",
+    "corriente": "Neoclasicismo (antecedente)",
+    "dominioPublico": true,
+    "libreDesde": null
+  },
+  {
+    "slug": "delacroix",
+    "nombre": "Delacroix",
+    "vida": "1798–1863",
+    "nacionalidad": "Francés",
+    "corriente": "Romanticismo (antecedente)",
+    "dominioPublico": true,
+    "libreDesde": null
+  },
+  {
+    "slug": "thomas-couture",
+    "nombre": "Thomas Couture",
+    "vida": "1815–1879",
+    "nacionalidad": "Francés",
+    "corriente": "Academicismo",
+    "dominioPublico": true,
+    "libreDesde": null
+  },
+  {
+    "slug": "alexandre-cabanel",
+    "nombre": "Alexandre Cabanel",
+    "vida": "1823–1889",
+    "nacionalidad": "Francés",
+    "corriente": "Academicismo",
+    "dominioPublico": true,
+    "libreDesde": null
+  },
+  {
+    "slug": "william-bouguereau",
+    "nombre": "William Bouguereau",
+    "vida": "1825–1905",
+    "nacionalidad": "Francés",
+    "corriente": "Academicismo",
+    "dominioPublico": true,
+    "libreDesde": null
+  },
+  {
+    "slug": "jean-leon-gerome",
+    "nombre": "Jean-Léon Gérôme",
+    "vida": "1824–1904",
+    "nacionalidad": "Francés",
+    "corriente": "Academicismo",
+    "dominioPublico": true,
+    "libreDesde": null
+  },
+  {
+    "slug": "eduardo-rosales",
+    "nombre": "Eduardo Rosales",
+    "vida": "1836–1873",
+    "nacionalidad": "Español",
+    "corriente": "Pintura de historia",
+    "dominioPublico": true,
+    "libreDesde": null
+  },
+  {
+    "slug": "francisco-pradilla",
+    "nombre": "Francisco Pradilla",
+    "vida": "1848–1921",
+    "nacionalidad": "Español",
+    "corriente": "Pintura de historia",
+    "dominioPublico": true,
+    "libreDesde": null
+  },
+  {
+    "slug": "antonio-gisbert",
+    "nombre": "Antonio Gisbert",
+    "vida": "1834–1901",
+    "nacionalidad": "Español",
+    "corriente": "Pintura de historia",
+    "dominioPublico": true,
+    "libreDesde": null
+  },
+  {
+    "slug": "gustave-courbet",
+    "nombre": "Gustave Courbet",
+    "vida": "1819–1877",
+    "nacionalidad": "Francés",
+    "corriente": "Realismo",
+    "dominioPublico": true,
+    "libreDesde": null
+  },
+  {
+    "slug": "jean-francois-millet",
+    "nombre": "Jean-François Millet",
+    "vida": "1814–1875",
+    "nacionalidad": "Francés",
+    "corriente": "Realismo",
+    "dominioPublico": true,
+    "libreDesde": null
+  },
+  {
+    "slug": "honore-daumier",
+    "nombre": "Honoré Daumier",
+    "vida": "1808–1879",
+    "nacionalidad": "Francés",
+    "corriente": "Realismo",
+    "dominioPublico": true,
+    "libreDesde": null
+  },
+  {
+    "slug": "camille-corot",
+    "nombre": "Camille Corot",
+    "vida": "1796–1875",
+    "nacionalidad": "Francés",
+    "corriente": "Escuela de Barbizon",
+    "dominioPublico": true,
+    "libreDesde": null
+  },
+  {
+    "slug": "edouard-manet",
+    "nombre": "Édouard Manet",
+    "vida": "1832–1883",
+    "nacionalidad": "Francés",
+    "corriente": "Bisagra realismo-impresionismo",
+    "dominioPublico": true,
+    "libreDesde": null
+  },
+  {
+    "slug": "claude-monet",
+    "nombre": "Claude Monet",
+    "vida": "1840–1926",
+    "nacionalidad": "Francés",
+    "corriente": "Impresionismo",
+    "dominioPublico": true,
+    "libreDesde": null
+  },
+  {
+    "slug": "pierre-auguste-renoir",
+    "nombre": "Pierre-Auguste Renoir",
+    "vida": "1841–1919",
+    "nacionalidad": "Francés",
+    "corriente": "Impresionismo",
+    "dominioPublico": true,
+    "libreDesde": null
+  },
+  {
+    "slug": "edgar-degas",
+    "nombre": "Edgar Degas",
+    "vida": "1834–1917",
+    "nacionalidad": "Francés",
+    "corriente": "Impresionismo",
+    "dominioPublico": true,
+    "libreDesde": null
+  },
+  {
+    "slug": "berthe-morisot",
+    "nombre": "Berthe Morisot",
+    "vida": "1841–1895",
+    "nacionalidad": "Francesa",
+    "corriente": "Impresionismo",
+    "dominioPublico": true,
+    "libreDesde": null
+  },
+  {
+    "slug": "gustave-caillebotte",
+    "nombre": "Gustave Caillebotte",
+    "vida": "1848–1894",
+    "nacionalidad": "Francés",
+    "corriente": "Impresionismo",
+    "dominioPublico": true,
+    "libreDesde": null
+  },
+  {
+    "slug": "camille-pissarro",
+    "nombre": "Camille Pissarro",
+    "vida": "1830–1903",
+    "nacionalidad": "Danés-francés",
+    "corriente": "Impresionismo",
+    "dominioPublico": true,
+    "libreDesde": null
+  },
+  {
+    "slug": "joaquin-sorolla",
+    "nombre": "Joaquín Sorolla",
+    "vida": "1863–1923",
+    "nacionalidad": "Español",
+    "corriente": "Luminismo",
+    "dominioPublico": true,
+    "libreDesde": null
+  },
+  {
+    "slug": "georges-seurat",
+    "nombre": "Georges Seurat",
+    "vida": "1859–1891",
+    "nacionalidad": "Francés",
+    "corriente": "Postimpresionismo (puntillismo)",
+    "dominioPublico": true,
+    "libreDesde": null
+  },
+  {
+    "slug": "paul-cezanne",
+    "nombre": "Paul Cézanne",
+    "vida": "1839–1906",
+    "nacionalidad": "Francés",
+    "corriente": "Postimpresionismo",
+    "dominioPublico": true,
+    "libreDesde": null
+  },
+  {
+    "slug": "vincent-van-gogh",
+    "nombre": "Vincent van Gogh",
+    "vida": "1853–1890",
+    "nacionalidad": "Neerlandés",
+    "corriente": "Postimpresionismo",
+    "dominioPublico": true,
+    "libreDesde": null
+  },
+  {
+    "slug": "paul-gauguin",
+    "nombre": "Paul Gauguin",
+    "vida": "1848–1903",
+    "nacionalidad": "Francés",
+    "corriente": "Postimpresionismo (sintetismo)",
+    "dominioPublico": true,
+    "libreDesde": null
+  },
+  {
+    "slug": "henri-de-toulouse-lautrec",
+    "nombre": "Henri de Toulouse-Lautrec",
+    "vida": "1864–1901",
+    "nacionalidad": "Francés",
+    "corriente": "Postimpresionismo",
+    "dominioPublico": true,
+    "libreDesde": null
+  },
+  {
+    "slug": "paul-serusier",
+    "nombre": "Paul Sérusier",
+    "vida": "1864–1927",
+    "nacionalidad": "Francés",
+    "corriente": "Nabis",
+    "dominioPublico": true,
+    "libreDesde": null
+  },
+  {
+    "slug": "edvard-munch",
+    "nombre": "Edvard Munch",
+    "vida": "1863–1944",
+    "nacionalidad": "Noruego",
+    "corriente": "Simbolismo / protoexpresionismo",
+    "dominioPublico": true,
+    "libreDesde": null
+  },
+  {
+    "slug": "gustav-klimt",
+    "nombre": "Gustav Klimt",
+    "vida": "1862–1918",
+    "nacionalidad": "Austriaco",
+    "corriente": "Secesión vienesa",
+    "dominioPublico": true,
+    "libreDesde": null
+  },
+  {
+    "slug": "henri-matisse",
+    "nombre": "Henri Matisse",
+    "vida": "1869–1954",
+    "nacionalidad": "Francés",
+    "corriente": "Fauvismo",
+    "dominioPublico": false,
+    "libreDesde": "2035"
+  },
+  {
+    "slug": "andre-derain",
+    "nombre": "André Derain",
+    "vida": "1880–1954",
+    "nacionalidad": "Francés",
+    "corriente": "Fauvismo",
+    "dominioPublico": false,
+    "libreDesde": "2035"
+  },
+  {
+    "slug": "ernst-ludwig-kirchner",
+    "nombre": "Ernst Ludwig Kirchner",
+    "vida": "1880–1938",
+    "nacionalidad": "Alemán",
+    "corriente": "Expresionismo (Die Brücke)",
+    "dominioPublico": true,
+    "libreDesde": null
+  },
+  {
+    "slug": "franz-marc",
+    "nombre": "Franz Marc",
+    "vida": "1880–1916",
+    "nacionalidad": "Alemán",
+    "corriente": "Expresionismo (Der Blaue Reiter)",
+    "dominioPublico": true,
+    "libreDesde": null
+  },
+  {
+    "slug": "pablo-picasso",
+    "nombre": "Pablo Picasso",
+    "vida": "1881–1973",
+    "nacionalidad": "Español",
+    "corriente": "Cubismo",
+    "dominioPublico": false,
+    "libreDesde": "2054"
+  },
+  {
+    "slug": "georges-braque",
+    "nombre": "Georges Braque",
+    "vida": "1882–1963",
+    "nacionalidad": "Francés",
+    "corriente": "Cubismo",
+    "dominioPublico": false,
+    "libreDesde": "2044"
+  },
+  {
+    "slug": "juan-gris",
+    "nombre": "Juan Gris",
+    "vida": "1887–1927",
+    "nacionalidad": "Español",
+    "corriente": "Cubismo",
+    "dominioPublico": true,
+    "libreDesde": null
+  },
+  {
+    "slug": "umberto-boccioni",
+    "nombre": "Umberto Boccioni",
+    "vida": "1882–1916",
+    "nacionalidad": "Italiano",
+    "corriente": "Futurismo",
+    "dominioPublico": true,
+    "libreDesde": null
+  },
+  {
+    "slug": "giacomo-balla",
+    "nombre": "Giacomo Balla",
+    "vida": "1871–1958",
+    "nacionalidad": "Italiano",
+    "corriente": "Futurismo",
+    "dominioPublico": false,
+    "libreDesde": "2039"
+  },
+  {
+    "slug": "piet-mondrian",
+    "nombre": "Piet Mondrian",
+    "vida": "1872–1944",
+    "nacionalidad": "Neerlandés",
+    "corriente": "Abstracción (neoplasticismo)",
+    "dominioPublico": true,
+    "libreDesde": null
+  },
+  {
+    "slug": "vasili-kandinsky",
+    "nombre": "Vasili Kandinsky",
+    "vida": "1866–1944",
+    "nacionalidad": "Ruso",
+    "corriente": "Abstracción",
+    "dominioPublico": true,
+    "libreDesde": null
+  },
+  {
+    "slug": "kazimir-malevich",
+    "nombre": "Kazimir Malevich",
+    "vida": "1879–1935",
+    "nacionalidad": "Ucraniano-ruso",
+    "corriente": "Abstracción (suprematismo)",
+    "dominioPublico": true,
+    "libreDesde": null
+  },
+  {
+    "slug": "marcel-duchamp",
+    "nombre": "Marcel Duchamp",
+    "vida": "1887–1968",
+    "nacionalidad": "Francés",
+    "corriente": "Dadá (epílogo)",
+    "dominioPublico": false,
+    "libreDesde": "2049"
+  }
+]

@@ -1,0 +1,1257 @@
+---
+// Portada: diseño base de Juice (no reestilizar)
+---
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1863 — De la pintura figurativa a las vanguardias</title>
+<meta name="claude:search" content="Portada de 1863, una web sobre el paso de la pintura figurativa a las vanguardias entre 1848 y 1918. Muestra un gran titular sobre un retrato pintado y un recorrido por trece salas de color, del academicismo a la abstracción y dadá, cada una con una obra. Es una propuesta de diseño tipo museo virtual o exposición en línea.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,700;1,400&family=Tinos:wght@400&display=swap" rel="stylesheet">
+<style is:global>
+  :root {
+    --ink: #102d44;
+    --white: #ffffff;
+    --sepia: #806345;
+    --charcoal: #333333;
+    --pale-grey: #efefef;
+    --violet: #987fa5;
+    --sage: #969f8d;
+    --ochre: #b18b49;
+    --taupe: #847968;
+    --tile: #e8e8e8;
+    --tile-hover: #f2f2f2;
+    --copyright: #71716b;
+    --sand: #c8bfae;
+    --monogram: #171717;
+
+    --font-serif: 'Tinos', Georgia, serif;
+    --font-sans: 'Arimo', Arial, sans-serif;
+
+    /* Fluid scale based on 1440px desktop design */
+    --u: calc(100vw / 1440);
+    --margin: calc(30 * var(--u));
+    --room-h: calc(792 * var(--u));
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--ink);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    width: 100%;
+    overflow-x: hidden;
+    background-color: var(--white);
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  img {
+    display: block;
+    border: 0;
+    border-radius: 0;
+  }
+
+  /* ==========================================================================
+     HERO
+     ========================================================================== */
+  .hero {
+    position: relative;
+    width: 100%;
+    height: var(--room-h);
+    background-color: var(--ink);
+    color: var(--white);
+    overflow: hidden;
+  }
+
+  .hero-backdrop {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    background-color: var(--ink);
+    z-index: 0;
+    transform: scale(1);
+    will-change: transform;
+  }
+
+  .js-ready .hero-backdrop {
+    transform: scale(1.04);
+    transition: transform 1400ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .js-ready.is-loaded .hero-backdrop {
+    transform: scale(1);
+  }
+
+  .hero-nav {
+    position: absolute;
+    top: calc(16 * var(--u));
+    left: var(--margin);
+    right: var(--margin);
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .js-ready .hero-nav {
+    opacity: 0;
+    transition: opacity 400ms ease-out 900ms;
+  }
+
+  .js-ready.is-loaded .hero-nav {
+    opacity: 1;
+  }
+
+  .hero-brand {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: calc(18 * var(--u));
+    line-height: 1;
+    color: var(--white);
+    display: inline-flex;
+    align-items: center;
+    min-height: calc(32 * var(--u));
+  }
+
+  .hero-links {
+    display: flex;
+    align-items: center;
+    gap: calc(18 * var(--u));
+    list-style: none;
+  }
+
+  .hero-links a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: calc(32 * var(--u));
+    font-family: var(--font-sans);
+    font-weight: 400;
+    font-size: calc(14 * var(--u));
+    line-height: calc(20 * var(--u));
+    text-transform: uppercase;
+    color: var(--white);
+  }
+
+  .hero-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(5 * var(--u));
+    height: 1px;
+    background-color: var(--white);
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .hero-links a:hover::after,
+  .hero-links a:focus-visible::after {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+
+  .hero-masthead-wrap {
+    position: absolute;
+    top: calc(115 * var(--u));
+    left: var(--margin);
+    right: var(--margin);
+    z-index: 2;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .hero-masthead {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: calc(350 * var(--u));
+    line-height: calc(350 * var(--u));
+    letter-spacing: calc(-13 * var(--u));
+    color: var(--white);
+    white-space: nowrap;
+    transform-origin: left bottom;
+    transform: scaleX(1.27) translateY(0);
+    will-change: transform;
+  }
+
+  .js-ready .hero-masthead {
+    transform: scaleX(1.27) translateY(22%);
+    transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1) 150ms;
+  }
+
+  .js-ready.is-loaded .hero-masthead {
+    transform: scaleX(1.27) translateY(0);
+  }
+
+  .hero-statement {
+    position: absolute;
+    bottom: calc(63 * var(--u));
+    left: var(--margin);
+    max-width: calc(864 * var(--u));
+    z-index: 2;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: calc(39 * var(--u));
+    line-height: calc(45 * var(--u));
+    color: var(--white);
+  }
+
+  .js-ready .hero-statement {
+    opacity: 0;
+    transition: opacity 600ms ease-out 650ms;
+  }
+
+  .js-ready.is-loaded .hero-statement {
+    opacity: 1;
+  }
+
+  /* ==========================================================================
+     ROOMS (13 CHAPTERS)
+     ========================================================================== */
+  .room {
+    position: relative;
+    width: 100%;
+    height: var(--room-h);
+    overflow: hidden;
+  }
+
+  .room--dark {
+    color: var(--white);
+    --counter-color: rgba(255, 255, 255, 0.4);
+    --counter-hover: rgba(255, 255, 255, 1);
+  }
+
+  .room--light {
+    color: var(--ink);
+    --counter-color: rgba(16, 45, 68, 0.4);
+    --counter-hover: rgba(16, 45, 68, 1);
+  }
+
+  .room--navy { background-color: var(--ink); }
+  .room--sepia { background-color: var(--sepia); }
+  .room--white { background-color: var(--white); }
+  .room--charcoal { background-color: var(--charcoal); }
+  .room--pale-grey { background-color: var(--pale-grey); }
+  .room--violet { background-color: var(--violet); }
+  .room--sage { background-color: var(--sage); }
+  .room--ochre { background-color: var(--ochre); }
+
+  .room-header {
+    position: absolute;
+    top: calc(14 * var(--u));
+    left: var(--margin);
+    right: calc(140 * var(--u));
+    z-index: 3;
+    display: flex;
+    align-items: flex-start;
+    gap: calc(18 * var(--u));
+  }
+
+  .js-ready .room-header {
+    opacity: 0;
+    transition: opacity 500ms ease-out;
+  }
+
+  .js-ready .room.is-visible .room-header {
+    opacity: 1;
+  }
+
+  .room-meta {
+    display: flex;
+    align-items: center;
+    gap: calc(14 * var(--u));
+    padding-top: calc(12 * var(--u));
+    flex-shrink: 0;
+  }
+
+  .room-code,
+  .room-date {
+    font-family: var(--font-sans);
+    font-weight: 400;
+    font-size: calc(14 * var(--u));
+    line-height: calc(20 * var(--u));
+    text-transform: uppercase;
+  }
+
+  .room-title {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: calc(39 * var(--u));
+    line-height: calc(45 * var(--u));
+  }
+
+  .room-counter {
+    position: absolute;
+    top: calc(13 * var(--u));
+    right: var(--margin);
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--font-sans);
+    font-weight: 400;
+    font-size: calc(14 * var(--u));
+    line-height: calc(20 * var(--u));
+    text-transform: uppercase;
+    color: var(--counter-color);
+  }
+
+  .room-counter-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: calc(6 * var(--u)) calc(10 * var(--u));
+    color: var(--counter-color);
+    transition: color 150ms ease-out;
+  }
+
+  .room-counter-arrow:hover,
+  .room-counter-arrow:focus-visible {
+    color: var(--counter-hover);
+  }
+
+  .room-counter-arrow--prev {
+    margin-right: 0;
+    padding-left: calc(4 * var(--u));
+  }
+
+  .room-counter-arrow--next {
+    margin-left: 0;
+    padding-right: calc(4 * var(--u));
+  }
+
+  .room-artwork {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 36vw;
+    max-width: 80vw;
+    z-index: 1;
+    background-color: var(--sand);
+    overflow: hidden;
+  }
+
+  .room-artwork-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    will-change: transform;
+  }
+
+  .js-ready .room-artwork {
+    clip-path: inset(100% 0 0 0);
+    transition: clip-path 900ms cubic-bezier(0.22, 1, 0.36, 1) 200ms;
+  }
+
+  .js-ready .room-artwork-img {
+    transform: scale(1.03);
+    transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1) 200ms;
+  }
+
+  .js-ready .room.is-visible .room-artwork {
+    clip-path: inset(0 0 0 0);
+  }
+
+  .js-ready .room.is-visible .room-artwork-img {
+    transform: scale(1);
+  }
+
+  /* Room 06 Whistler parallax wrapper */
+  .room-artwork-parallax {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 36vw;
+    max-width: 80vw;
+    z-index: 1;
+    will-change: transform;
+  }
+
+  .room-artwork-parallax .room-artwork {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    width: 100%;
+  }
+
+  .room-caption {
+    position: absolute;
+    bottom: calc(130 * var(--u));
+    left: var(--margin);
+    right: var(--margin);
+    z-index: 3;
+    text-align: center;
+    font-family: var(--font-sans);
+    font-weight: 400;
+    font-size: calc(20 * var(--u));
+    line-height: calc(26 * var(--u));
+  }
+
+  .room-caption em {
+    font-style: italic;
+  }
+
+  .room-caption strong {
+    font-weight: 700;
+  }
+
+  .js-ready .room-caption {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 400ms ease-out 1050ms, transform 400ms ease-out 1050ms;
+  }
+
+  .js-ready .room.is-visible .room-caption {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Room 12 has no painting, caption arrives sooner */
+  .js-ready .room--pause .room-caption {
+    transition-delay: 350ms;
+  }
+
+  /* ==========================================================================
+     COLLECTION FOOTER
+     ========================================================================== */
+  .collection-footer {
+    width: 100%;
+    background-color: var(--taupe);
+    padding: calc(72 * var(--u)) var(--margin) var(--margin);
+  }
+
+  .collection-heading {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: calc(39 * var(--u));
+    line-height: calc(45 * var(--u));
+    color: var(--white);
+    text-align: left;
+  }
+
+  .collection-tiles {
+    margin-top: calc(20 * var(--u));
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: calc(16 * var(--u));
+  }
+
+  .collection-tile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: calc(439 * var(--u));
+    background-color: var(--tile);
+    color: var(--ink);
+    transition: background-color 200ms ease-out;
+  }
+
+  .collection-tile-label {
+    font-family: var(--font-sans);
+    font-weight: 400;
+    font-size: calc(20 * var(--u));
+    line-height: calc(26 * var(--u));
+    text-transform: uppercase;
+    color: var(--ink);
+    transition: transform 200ms ease-out;
+  }
+
+  .collection-tile:hover,
+  .collection-tile:focus-visible {
+    background-color: var(--tile-hover);
+  }
+
+  .collection-tile:hover .collection-tile-label,
+  .collection-tile:focus-visible .collection-tile-label {
+    transform: translateY(-4px);
+  }
+
+  .collection-tile:active .collection-tile-label {
+    transform: translateY(0);
+    transition-duration: 120ms;
+  }
+
+  .js-ready .collection-tile {
+    clip-path: inset(100% 0 0 0);
+    transition: clip-path 700ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms ease-out;
+  }
+
+  .js-ready .collection-tile:nth-child(2) {
+    transition-delay: 120ms, 0ms;
+  }
+
+  .js-ready .collection-footer.is-visible .collection-tile {
+    clip-path: inset(0 0 0 0);
+  }
+
+  /* ==========================================================================
+     CLOSING BAND
+     ========================================================================== */
+  .closing-band {
+    position: relative;
+    width: 100%;
+    height: calc(216 * var(--u));
+    background-color: var(--white);
+  }
+
+  .closing-monogram {
+    position: absolute;
+    top: calc(6 * var(--u));
+    left: var(--margin);
+    width: calc(58 * var(--u));
+    height: calc(94 * var(--u));
+  }
+
+  .closing-copyright {
+    position: absolute;
+    bottom: calc(32 * var(--u));
+    left: var(--margin);
+    right: var(--margin);
+    display: flex;
+    align-items: center;
+    gap: calc(10 * var(--u));
+    color: var(--copyright);
+    white-space: nowrap;
+  }
+
+  .closing-copyright-symbol {
+    font-family: var(--font-sans);
+    font-weight: 400;
+    font-size: calc(30 * var(--u));
+    line-height: 1;
+  }
+
+  .closing-copyright-text {
+    font-family: var(--font-sans);
+    font-weight: 400;
+    font-size: calc(14 * var(--u));
+    line-height: calc(20 * var(--u));
+    text-transform: uppercase;
+  }
+
+  /* ==========================================================================
+     RESPONSIVE (<= 700px)
+     ========================================================================== */
+  @media (max-width: 700px) {
+    :root {
+      --margin: 18px;
+      --room-h: 720px;
+    }
+
+    .hero-nav {
+      top: 22px;
+      left: 18px;
+      right: 18px;
+    }
+
+    .hero-brand {
+      font-size: 14px;
+      min-height: 32px;
+    }
+
+    .hero-links {
+      gap: 12px;
+    }
+
+    .hero-links a {
+      font-size: 10px;
+      line-height: 14px;
+      min-height: 32px;
+    }
+
+    .hero-links a::after {
+      bottom: 6px;
+    }
+
+    .hero-masthead-wrap {
+      top: 110px;
+      left: 18px;
+      right: 18px;
+    }
+
+    .hero-masthead {
+      font-size: 44vw;
+      line-height: 44vw;
+      letter-spacing: -1.5vw;
+    }
+
+    .hero-statement {
+      bottom: 52px;
+      left: 25px;
+      right: 25px;
+      max-width: none;
+      font-size: 28px;
+      line-height: 34px;
+    }
+
+    .room-header {
+      top: 14px;
+      left: 18px;
+      right: 88px;
+      gap: 10px;
+    }
+
+    .room-meta {
+      gap: 8px;
+      padding-top: 8px;
+    }
+
+    .room-code,
+    .room-date {
+      font-size: 10px;
+      line-height: 14px;
+    }
+
+    .room-title {
+      font-size: 28px;
+      line-height: 33px;
+    }
+
+    .room-counter {
+      top: 13px;
+      right: 18px;
+      font-size: 10px;
+      line-height: 14px;
+    }
+
+    .room-counter-arrow {
+      padding: 6px 6px;
+    }
+
+    .room-artwork,
+    .room-artwork-parallax {
+      width: 48vw;
+      max-width: 80vw;
+    }
+
+    .room-caption {
+      bottom: 96px;
+      left: 18px;
+      right: 18px;
+      font-size: 13px;
+      line-height: 18px;
+    }
+
+    .collection-footer {
+      padding: 40px 18px 20px;
+    }
+
+    .collection-heading {
+      font-size: 27px;
+      line-height: 32px;
+    }
+
+    .collection-tiles {
+      margin-top: 16px;
+      gap: 10px;
+    }
+
+    .collection-tile {
+      height: 300px;
+    }
+
+    .collection-tile-label {
+      font-size: 13px;
+      line-height: 18px;
+    }
+
+    .closing-band {
+      height: 180px;
+    }
+
+    .closing-monogram {
+      top: 6px;
+      left: 18px;
+      width: 46px;
+      height: 75px;
+    }
+
+    .closing-copyright {
+      bottom: 24px;
+      left: 18px;
+      right: 18px;
+      gap: 8px;
+      white-space: normal;
+    }
+
+    .closing-copyright-symbol {
+      font-size: 22px;
+    }
+
+    .closing-copyright-text {
+      font-size: 10px;
+      line-height: 14px;
+    }
+  }
+
+  /* ==========================================================================
+     REDUCED MOTION
+     ========================================================================== */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    .js-ready .hero-backdrop,
+    .js-ready .hero-masthead,
+    .js-ready .hero-statement,
+    .js-ready .hero-nav,
+    .js-ready .room-header,
+    .js-ready .room-artwork,
+    .js-ready .room-artwork-img,
+    .js-ready .room-caption,
+    .js-ready .collection-tile {
+      opacity: 1 !important;
+      clip-path: none !important;
+      transition: none !important;
+    }
+
+    .js-ready .hero-backdrop,
+    .js-ready .room-artwork-img,
+    .js-ready .room-caption {
+      transform: none !important;
+    }
+
+    .js-ready .hero-masthead {
+      transform: scaleX(1.27) !important;
+    }
+
+    .hero-links a::after {
+      transition: opacity 150ms ease-out;
+    }
+
+    .collection-tile {
+      transition: background-color 150ms ease-out !important;
+    }
+
+    .collection-tile:hover .collection-tile-label,
+    .collection-tile:focus-visible .collection-tile-label {
+      transform: none;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <header class="hero" id="inicio">
+    <img
+      class="hero-backdrop"
+      src="/images/0.jpg"
+      alt="illustration: wide stippled painting in deep navy #102d44 and pale blue-white showing a bearded man's head and hand emerging from grainy dots, darkest at the top behind the masthead, lighter toward the bottom"
+      width="1440"
+      height="792"
+      data-img="0"
+    >
+
+    <nav class="hero-nav" aria-label="Navegación principal">
+      <a class="hero-brand" href="#inicio">1863</a>
+      <ul class="hero-links">
+        <li><a href="#sala-01">Recorrido</a></li>
+        <li><a href="#coleccion">Explorar</a></li>
+        <li><a href="#coleccion">Colección</a></li>
+      </ul>
+    </nav>
+
+    <div class="hero-masthead-wrap">
+      <h1 class="hero-masthead">1863</h1>
+    </div>
+
+    <p class="hero-statement">
+      Mil ochocientos sesenta y tres. Un número que<br>
+      marcó el inicio de una nueva era en el arte. Una<br>
+      revolución que aún sigue vigente.
+    </p>
+  </header>
+
+  <main>
+    <!-- SALA 01: ANTECEDENTES -->
+    <section class="room room--navy room--dark" id="sala-01" aria-labelledby="titulo-01">
+      <div class="room-header">
+        <div class="room-meta">
+          <span class="room-code">01</span>
+          <span class="room-date">1814</span>
+        </div>
+        <h2 class="room-title" id="titulo-01">Antecedentes</h2>
+      </div>
+      <div class="room-counter" aria-label="Sala 1 de 13">
+        <a class="room-counter-arrow room-counter-arrow--prev" href="#inicio" aria-label="Volver al inicio">‹</a>
+        <span>1/13</span>
+        <a class="room-counter-arrow room-counter-arrow--next" href="#sala-02" aria-label="Sala siguiente">›</a>
+      </div>
+      <figure class="room-artwork">
+        <img
+          class="room-artwork-img"
+          src="/images/1.jpg"
+          alt="Imagen provisional para la sala"
+          width="518"
+          height="273"
+          loading="lazy"
+          data-img="1"
+        >
+      </figure>
+      <p class="room-caption"><em>La gran odalisca</em> - <strong>Ingres</strong></p>
+    </section>
+
+    <!-- SALA 02: ACADEMICISMO -->
+    <section class="room room--navy room--dark" id="sala-02" aria-labelledby="titulo-02">
+      <div class="room-header">
+        <div class="room-meta">
+          <span class="room-code">02</span>
+          <span class="room-date">1847</span>
+        </div>
+        <h2 class="room-title" id="titulo-02">Academicismo</h2>
+      </div>
+      <div class="room-counter" aria-label="Sala 2 de 13">
+        <a class="room-counter-arrow room-counter-arrow--prev" href="#sala-01" aria-label="Sala anterior">‹</a>
+        <span>2/13</span>
+        <a class="room-counter-arrow room-counter-arrow--next" href="#sala-03" aria-label="Sala siguiente">›</a>
+      </div>
+      <figure class="room-artwork">
+        <img
+          class="room-artwork-img"
+          src="/images/2.jpg"
+          alt="Imagen provisional para la sala"
+          width="518"
+          height="446"
+          loading="lazy"
+          data-img="2"
+        >
+      </figure>
+      <p class="room-caption"><em>El nacimiento de Venus</em> - <strong>Alexandre Cabanel</strong></p>
+    </section>
+
+    <!-- SALA 03: REALISMO Y BARBIZON -->
+    <section class="room room--sepia room--dark" id="sala-03" aria-labelledby="titulo-03">
+      <div class="room-header">
+        <div class="room-meta">
+          <span class="room-code">03</span>
+          <span class="room-date">1849</span>
+        </div>
+        <h2 class="room-title" id="titulo-03">Realismo y<br>Barbizon</h2>
+      </div>
+      <div class="room-counter" aria-label="Sala 3 de 13">
+        <a class="room-counter-arrow room-counter-arrow--prev" href="#sala-02" aria-label="Sala anterior">‹</a>
+        <span>3/13</span>
+        <a class="room-counter-arrow room-counter-arrow--next" href="#sala-04" aria-label="Sala siguiente">›</a>
+      </div>
+      <figure class="room-artwork">
+        <img
+          class="room-artwork-img"
+          src="/images/3.jpg"
+          alt="Imagen provisional para la sala"
+          width="518"
+          height="345"
+          loading="lazy"
+          data-img="3"
+        >
+      </figure>
+      <p class="room-caption"><em>Un entierro en Ornans</em> - <strong>Gustave Courbet</strong></p>
+    </section>
+
+    <!-- SALA 04: MANET -->
+    <section class="room room--white room--light" id="sala-04" aria-labelledby="titulo-04">
+      <div class="room-header">
+        <div class="room-meta">
+          <span class="room-code">04</span>
+          <span class="room-date">1863</span>
+        </div>
+        <h2 class="room-title" id="titulo-04">Manet</h2>
+      </div>
+      <div class="room-counter" aria-label="Sala 4 de 13">
+        <a class="room-counter-arrow room-counter-arrow--prev" href="#sala-03" aria-label="Sala anterior">‹</a>
+        <span>4/13</span>
+        <a class="room-counter-arrow room-counter-arrow--next" href="#sala-05" aria-label="Sala siguiente">›</a>
+      </div>
+      <figure class="room-artwork">
+        <img
+          class="room-artwork-img"
+          src="/images/4.jpg"
+          alt="Imagen provisional para la sala"
+          width="518"
+          height="345"
+          loading="lazy"
+          data-img="4"
+        >
+      </figure>
+      <p class="room-caption"><em>Olympia</em> - <strong>Édouard Manet</strong></p>
+    </section>
+
+    <!-- SALA 05: IMPRESIONISMO -->
+    <section class="room room--white room--light" id="sala-05" aria-labelledby="titulo-05">
+      <div class="room-header">
+        <div class="room-meta">
+          <span class="room-code">05</span>
+          <span class="room-date">1874</span>
+        </div>
+        <h2 class="room-title" id="titulo-05">Impresionismo</h2>
+      </div>
+      <div class="room-counter" aria-label="Sala 5 de 13">
+        <a class="room-counter-arrow room-counter-arrow--prev" href="#sala-04" aria-label="Sala anterior">‹</a>
+        <span>5/13</span>
+        <a class="room-counter-arrow room-counter-arrow--next" href="#sala-06" aria-label="Sala siguiente">›</a>
+      </div>
+      <figure class="room-artwork">
+        <img
+          class="room-artwork-img"
+          src="/images/5.jpg"
+          alt="Imagen provisional para la sala"
+          width="518"
+          height="518"
+          loading="lazy"
+          data-img="5"
+        >
+      </figure>
+      <p class="room-caption"><em>Impresión, sol naciente</em> - <strong>Claude Monet</strong></p>
+    </section>
+
+    <!-- SALA 06: POSTIMPRESIONISMO -->
+    <section class="room room--white room--light" id="sala-06" aria-labelledby="titulo-06">
+      <div class="room-header">
+        <div class="room-meta">
+          <span class="room-code">06</span>
+          <span class="room-date">1886</span>
+        </div>
+        <h2 class="room-title" id="titulo-06">Postimpresionismo</h2>
+      </div>
+      <div class="room-counter" aria-label="Sala 6 de 13">
+        <a class="room-counter-arrow room-counter-arrow--prev" href="#sala-05" aria-label="Sala anterior">‹</a>
+        <span>6/13</span>
+        <a class="room-counter-arrow room-counter-arrow--next" href="#sala-07" aria-label="Sala siguiente">›</a>
+      </div>
+      <div class="room-artwork-parallax" data-parallax-whistler>
+        <figure class="room-artwork">
+          <img
+            class="room-artwork-img"
+            src="/images/6.jpg"
+            alt="Imagen provisional para la sala"
+            width="518"
+            height="864"
+            loading="lazy"
+            data-img="6"
+          >
+        </figure>
+      </div>
+      <p class="room-caption"><em>La montaña Sainte-Victoire</em> - <strong>Paul Cézanne</strong></p>
+    </section>
+
+    <!-- SALA 07: SIMBOLISMO Y NABIS -->
+    <section class="room room--charcoal room--dark" id="sala-07" aria-labelledby="titulo-07">
+      <div class="room-header">
+        <div class="room-meta">
+          <span class="room-code">07</span>
+          <span class="room-date">1888</span>
+        </div>
+        <h2 class="room-title" id="titulo-07">Simbolismo y nabis</h2>
+      </div>
+      <div class="room-counter" aria-label="Sala 7 de 13">
+        <a class="room-counter-arrow room-counter-arrow--prev" href="#sala-06" aria-label="Sala anterior">‹</a>
+        <span>7/13</span>
+        <a class="room-counter-arrow room-counter-arrow--next" href="#sala-08" aria-label="Sala siguiente">›</a>
+      </div>
+      <figure class="room-artwork">
+        <img
+          class="room-artwork-img"
+          src="/images/7.jpg"
+          alt="Imagen provisional para la sala"
+          width="518"
+          height="725"
+          loading="lazy"
+          data-img="7"
+        >
+      </figure>
+      <p class="room-caption"><em>El grito</em> - <strong>Edvard Munch</strong></p>
+    </section>
+
+    <!-- SALA 08: FAUVISMO -->
+    <section class="room room--pale-grey room--light" id="sala-08" aria-labelledby="titulo-08">
+      <div class="room-header">
+        <div class="room-meta">
+          <span class="room-code">08</span>
+          <span class="room-date">1905</span>
+        </div>
+        <h2 class="room-title" id="titulo-08">Fauvismo</h2>
+      </div>
+      <div class="room-counter" aria-label="Sala 8 de 13">
+        <a class="room-counter-arrow room-counter-arrow--prev" href="#sala-07" aria-label="Sala anterior">‹</a>
+        <span>8/13</span>
+        <a class="room-counter-arrow room-counter-arrow--next" href="#sala-09" aria-label="Sala siguiente">›</a>
+      </div>
+      <figure class="room-artwork">
+        <img
+          class="room-artwork-img"
+          src="/images/8.jpg"
+          alt="Imagen provisional para la sala"
+          width="518"
+          height="518"
+          loading="lazy"
+          data-img="8"
+        >
+      </figure>
+      <p class="room-caption"><em>Mujer con sombrero</em> - <strong>Henri Matisse</strong></p>
+    </section>
+
+    <!-- SALA 09: EXPRESIONISMO -->
+    <section class="room room--violet room--light" id="sala-09" aria-labelledby="titulo-09">
+      <div class="room-header">
+        <div class="room-meta">
+          <span class="room-code">09</span>
+          <span class="room-date">1905</span>
+        </div>
+        <h2 class="room-title" id="titulo-09">Expresionismo</h2>
+      </div>
+      <div class="room-counter" aria-label="Sala 9 de 13">
+        <a class="room-counter-arrow room-counter-arrow--prev" href="#sala-08" aria-label="Sala anterior">‹</a>
+        <span>9/13</span>
+        <a class="room-counter-arrow room-counter-arrow--next" href="#sala-10" aria-label="Sala siguiente">›</a>
+      </div>
+      <figure class="room-artwork">
+        <img
+          class="room-artwork-img"
+          src="/images/9.jpg"
+          alt="Imagen provisional para la sala"
+          width="518"
+          height="600"
+          loading="lazy"
+          data-img="9"
+        >
+      </figure>
+      <p class="room-caption"><em>Calle, Dresde</em> - <strong>Ernst Ludwig Kirchner</strong></p>
+    </section>
+
+    <!-- SALA 10: CUBISMO -->
+    <section class="room room--pale-grey room--light" id="sala-10" aria-labelledby="titulo-10">
+      <div class="room-header">
+        <div class="room-meta">
+          <span class="room-code">10</span>
+          <span class="room-date">1907</span>
+        </div>
+        <h2 class="room-title" id="titulo-10">Cubismo</h2>
+      </div>
+      <div class="room-counter" aria-label="Sala 10 de 13">
+        <a class="room-counter-arrow room-counter-arrow--prev" href="#sala-09" aria-label="Sala anterior">‹</a>
+        <span>10/13</span>
+        <a class="room-counter-arrow room-counter-arrow--next" href="#sala-11" aria-label="Sala siguiente">›</a>
+      </div>
+      <figure class="room-artwork">
+        <img
+          class="room-artwork-img"
+          src="/images/10.jpg"
+          alt="Imagen provisional para la sala"
+          width="518"
+          height="932"
+          loading="lazy"
+          data-img="10"
+        >
+      </figure>
+      <p class="room-caption"><em>Les Demoiselles d'Avignon</em> - <strong>Pablo Picasso</strong></p>
+    </section>
+
+    <!-- SALA 11: FUTURISMO -->
+    <section class="room room--sage room--light" id="sala-11" aria-labelledby="titulo-11">
+      <div class="room-header">
+        <div class="room-meta">
+          <span class="room-code">11</span>
+          <span class="room-date">1909</span>
+        </div>
+        <h2 class="room-title" id="titulo-11">Futurismo</h2>
+      </div>
+      <div class="room-counter" aria-label="Sala 11 de 13">
+        <a class="room-counter-arrow room-counter-arrow--prev" href="#sala-10" aria-label="Sala anterior">‹</a>
+        <span>11/13</span>
+        <a class="room-counter-arrow room-counter-arrow--next" href="#sala-12" aria-label="Sala siguiente">›</a>
+      </div>
+      <figure class="room-artwork">
+        <img
+          class="room-artwork-img"
+          src="/images/11.jpg"
+          alt="Imagen provisional para la sala"
+          width="518"
+          height="518"
+          loading="lazy"
+          data-img="11"
+        >
+      </figure>
+      <p class="room-caption"><em>La ciudad se levanta</em> - <strong>Umberto Boccioni</strong></p>
+    </section>
+
+    <!-- SALA 12: ABSTRACCIÓN (PAUSA) -->
+    <section class="room room--ochre room--light room--pause" id="sala-12" aria-labelledby="titulo-12">
+      <div class="room-header">
+        <div class="room-meta">
+          <span class="room-code">12</span>
+          <span class="room-date">1915</span>
+        </div>
+        <h2 class="room-title" id="titulo-12">Abstracción</h2>
+      </div>
+      <div class="room-counter" aria-label="Sala 12 de 13">
+        <a class="room-counter-arrow room-counter-arrow--prev" href="#sala-11" aria-label="Sala anterior">‹</a>
+        <span>12/13</span>
+        <a class="room-counter-arrow room-counter-arrow--next" href="#sala-13" aria-label="Sala siguiente">›</a>
+      </div>
+      <p class="room-caption"><em>Cuadrado negro</em> - <strong>Kazimir Malevich</strong></p>
+    </section>
+
+    <!-- SALA 13: EPÍLOGO: DADÁ -->
+    <section class="room room--navy room--dark" id="sala-13" aria-labelledby="titulo-13">
+      <div class="room-header">
+        <div class="room-meta">
+          <span class="room-code">13</span>
+          <span class="room-date">1917</span>
+        </div>
+        <h2 class="room-title" id="titulo-13">Epílogo: dadá</h2>
+      </div>
+      <div class="room-counter" aria-label="Sala 13 de 13">
+        <a class="room-counter-arrow room-counter-arrow--prev" href="#sala-12" aria-label="Sala anterior">‹</a>
+        <span>13/13</span>
+        <a class="room-counter-arrow room-counter-arrow--next" href="#coleccion" aria-label="Explorar la colección">›</a>
+      </div>
+      <figure class="room-artwork">
+        <img
+          class="room-artwork-img"
+          src="/images/12.jpg"
+          alt="Imagen provisional para la sala"
+          width="518"
+          height="345"
+          loading="lazy"
+          data-img="12"
+        >
+      </figure>
+      <p class="room-caption"><em>La fuente</em> - <strong>Marcel Duchamp</strong></p>
+    </section>
+  </main>
+
+  <!-- COLLECTION FOOTER -->
+  <section class="collection-footer" id="coleccion" aria-labelledby="coleccion-titulo">
+    <h2 class="collection-heading" id="coleccion-titulo">Explora la colección completa</h2>
+    <div class="collection-tiles">
+      <a class="collection-tile" href="#sala-01">
+        <span class="collection-tile-label">Obras</span>
+      </a>
+      <a class="collection-tile" href="#sala-01">
+        <span class="collection-tile-label">Pintores</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- CLOSING BAND -->
+  <footer class="closing-band">
+    <svg
+      class="closing-monogram"
+      viewBox="0 0 58 94"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      role="img"
+      aria-label="Monograma 1863"
+    >
+      <path d="M12 18C24 8 44 10 46 24C48 36 34 44 22 46" stroke="#171717" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M22 46C38 46 50 56 46 72C42 84 24 88 12 80" stroke="#171717" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="10" y1="88" x2="50" y2="10" stroke="#171717" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+
+    <div class="closing-copyright">
+      <span class="closing-copyright-symbol" aria-hidden="true">©</span>
+      <span class="closing-copyright-text">© 2026 · 1863. TODOS LOS DERECHOS RESERVADOS.</span>
+    </div>
+  </footer>
+
+<script is:inline>
+  (function () {
+    'use strict';
+
+    var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
+    document.documentElement.classList.add('js-ready');
+
+    // Hero entrance on load
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        document.documentElement.classList.add('is-loaded');
+      });
+    });
+
+    // Scroll reveals for rooms and collection footer
+    var targets = document.querySelectorAll('.room, .collection-footer');
+
+    if ('IntersectionObserver' in window) {
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        root: null,
+        rootMargin: '0px 0px -30% 0px',
+        threshold: 0.01
+      });
+
+      targets.forEach(function (el) {
+        observer.observe(el);
+      });
+    } else {
+      targets.forEach(function (el) {
+        el.classList.add('is-visible');
+      });
+    }
+
+    // Room 06 Whistler parallax (90% of page speed while passing)
+    var room06 = document.getElementById('sala-06');
+    var whistlerWrap = document.querySelector('[data-parallax-whistler]');
+
+    if (room06 && whistlerWrap) {
+      var ticking = false;
+
+      var updateParallax = function () {
+        ticking = false;
+        var rect = room06.getBoundingClientRect();
+        var vh = window.innerHeight || 800;
+
+        if (rect.bottom > 0 && rect.top < vh) {
+          // 90% of page speed = 10% lag relative to viewport center
+          var centerOffset = (rect.top + rect.height * 0.5) - (vh * 0.5);
+          var shift = centerOffset * 0.1;
+          whistlerWrap.style.transform = 'translate(-50%, calc(-50% + ' + shift.toFixed(2) + 'px))';
+        }
+      };
+
+      window.addEventListener('scroll', function () {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(updateParallax);
+        }
+      }, { passive: true });
+
+      window.addEventListener('resize', updateParallax, { passive: true });
+      updateParallax();
+    }
+  })();
+</script>
+</body>
+</html>

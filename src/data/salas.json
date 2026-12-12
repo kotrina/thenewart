@@ -1,0 +1,67 @@
+[
+  {
+    "id": "01",
+    "slug": "antecedentes",
+    "nombre": "Antecedentes"
+  },
+  {
+    "id": "02",
+    "slug": "academicismo",
+    "nombre": "Academicismo"
+  },
+  {
+    "id": "03",
+    "slug": "realismo-y-barbizon",
+    "nombre": "Realismo y Barbizon"
+  },
+  {
+    "id": "04",
+    "slug": "manet",
+    "nombre": "Manet"
+  },
+  {
+    "id": "05",
+    "slug": "impresionismo",
+    "nombre": "Impresionismo"
+  },
+  {
+    "id": "06",
+    "slug": "postimpresionismo",
+    "nombre": "Postimpresionismo"
+  },
+  {
+    "id": "07",
+    "slug": "simbolismo-y-nabis",
+    "nombre": "Simbolismo y nabis"
+  },
+  {
+    "id": "08",
+    "slug": "fauvismo",
+    "nombre": "Fauvismo"
+  },
+  {
+    "id": "09",
+    "slug": "expresionismo",
+    "nombre": "Expresionismo"
+  },
+  {
+    "id": "10",
+    "slug": "cubismo",
+    "nombre": "Cubismo"
+  },
+  {
+    "id": "11",
+    "slug": "futurismo",
+    "nombre": "Futurismo"
+  },
+  {
+    "id": "12",
+    "slug": "abstraccion",
+    "nombre": "Abstracción"
+  },
+  {
+    "id": "13",
+    "slug": "epilogo-dada",
+    "nombre": "Epílogo: dadá"
+  }
+]
