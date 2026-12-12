@@ -578,7 +578,8 @@
     "porque": "Primer collage: la realidad entra en el cuadro",
     "ubicacion": "Musée Picasso, París",
     "dominioPublico": false,
-    "imagen": null
+    "imagen": null,
+    "mostrarImagen": true
   },
   {
     "slug": "retrato-de-pablo-picasso-gris",
