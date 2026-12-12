@@ -44,10 +44,10 @@ Los textos de cada capítulo de la portada los redactó Claude y Raúl los dio p
 
 1. Las 48 obras de dominio público ya tienen imagen real. La *Sainte-Victoire* es la versión vertical de c. 1904–06 (colección Pearlman, Princeton), no la de Filadelfia.
 2. Todas las obras tienen ya imagen; la portada no usa ningún `.protected-frame` (se mantiene el estilo por si hiciera falta volver a él).
-4. Pulir la portada según lo que indique Raúl.
-5. Construir la página de sala (una por movimiento) y la ficha de obra.
-6. Más adelante: el explorador (muro con filtros por corriente, década, pintor y museo, además de línea temporal) y la colección personal de Raúl.
-7. Crear el proyecto en Vercel y conectar el dominio cuando lo haya.
+3. Pulir la portada según lo que indique Raúl.
+4. Construir la página de sala (una por movimiento) y la ficha de obra.
+5. Más adelante: el explorador (muro con filtros por corriente, década, pintor y museo, además de línea temporal) y la colección personal de Raúl.
+6. Crear el proyecto en Vercel y conectar el dominio cuando lo haya.
 
 ## Estructura
 
