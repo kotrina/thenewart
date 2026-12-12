@@ -490,7 +490,8 @@
     "porque": "Color arbitrario y una arcadia moderna",
     "ubicacion": "Barnes Foundation, Filadelfia",
     "dominioPublico": false,
-    "imagen": null
+    "imagen": null,
+    "mostrarImagen": true
   },
   {
     "slug": "charing-cross-bridge-derain",
