@@ -538,7 +538,8 @@
     "porque": "Ruptura total del espacio y de la figura",
     "ubicacion": "MoMA, Nueva York",
     "dominioPublico": false,
-    "imagen": null
+    "imagen": null,
+    "mostrarImagen": true
   },
   {
     "slug": "casas-en-l-estaque-braque",
