@@ -41,7 +41,7 @@ Los textos de cada capítulo de la portada los redactó Claude y Raúl los dio p
 
 ## Pendiente
 
-1. Confirmar qué versión de *La montaña Sainte-Victoire* es la imagen que aportó Raúl (formato vertical, con casas de tejado rojo): no es la de Filadelfia, que es apaisada. Ajustar `anio` y `ubicacion` en `obras.json` cuando se confirme. Las 48 obras de dominio público ya tienen imagen.
+1. Las 48 obras de dominio público ya tienen imagen real. La *Sainte-Victoire* es la versión vertical de c. 1904–06 (colección Pearlman, Princeton), no la de Filadelfia.
 2. Comprobar que funcionan los enlaces al MoMA (*Les Demoiselles d'Avignon*) y al SFMOMA (*Mujer con sombrero*) de los marcos de obras protegidas.
 3. Dar más contraste al texto de `.protected-frame` sobre los fondos claros.
 4. Pulir la portada según lo que indique Raúl.
