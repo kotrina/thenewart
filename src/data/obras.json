@@ -702,6 +702,7 @@
     "porque": "¿Qué es arte? El final de la pintura retiniana",
     "ubicacion": "Original perdido; réplicas posteriores",
     "dominioPublico": false,
-    "imagen": null
+    "imagen": null,
+    "mostrarImagen": true
   }
 ]

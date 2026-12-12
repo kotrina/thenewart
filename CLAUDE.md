@@ -36,15 +36,14 @@ Los textos de cada capítulo de la portada los redactó Claude y Raúl los dio p
 - En España, la obra de un autor pasa a dominio público 80 años después de su muerte si murió antes del 7-12-1987, y 70 años después en otro caso. `pintores.json` recoge `dominioPublico` y `libreDesde`.
 - **Obras de dominio público:** imagen real en `public/obras/<slug>.jpg`, descargada de Wikimedia Commons. El origen de cada una está en `src/data/creditos-imagenes.json`.
 - **Obras con derechos** (Matisse, Derain, Picasso, Braque, Balla, Duchamp): no se muestra la imagen. En su lugar va un marco (`.protected-frame`) con el año en que pasará a dominio público y un enlace a la ficha del museo.
-- **Excepciones por decisión de Raúl:** *Mujer con sombrero* y *La alegría de vivir* de Matisse y *Charing Cross Bridge* de Derain (protegidas en España hasta 2035), *Dinamismo de un perro con correa* de Balla (hasta 2039), *Casas en L'Estaque* de Braque (hasta 2044) y *Les Demoiselles d'Avignon*, *Naturaleza muerta con silla de rejilla* y *Retrato de Ambroise Vollard* de Picasso (hasta 2054), y *Desnudo bajando una escalera n.º 2* de Duchamp (hasta 2049) se muestran con imagen (`mostrarImagen: true` en `obras.json`), porque considera el proyecto educativo y personal. Se le advirtió del riesgo. No extender estas excepciones a otras obras sin que él lo pida.
+- **Excepciones por decisión de Raúl:** *Mujer con sombrero* y *La alegría de vivir* de Matisse y *Charing Cross Bridge* de Derain (protegidas en España hasta 2035), *Dinamismo de un perro con correa* de Balla (hasta 2039), *Casas en L'Estaque* de Braque (hasta 2044) y *Les Demoiselles d'Avignon*, *Naturaleza muerta con silla de rejilla* y *Retrato de Ambroise Vollard* de Picasso (hasta 2054), y *Desnudo bajando una escalera n.º 2* y *La fuente* de Duchamp (hasta 2049; la de *La fuente* es la fotografía de Stieglitz de 1917) se muestran con imagen (`mostrarImagen: true` en `obras.json`), porque considera el proyecto educativo y personal. Se le advirtió del riesgo. No extender estas excepciones a otras obras sin que él lo pida.
 - Wikimedia limita mucho las descargas seguidas: hay que descargar despacio, con un User-Agent identificable, y usar anchos de miniatura estándar (por ejemplo, 1280 px).
 - `public/images/` contiene las imágenes provisionales que generó Juice. Hay que irlas retirando conforme se sustituyan por las obras reales.
 
 ## Pendiente
 
 1. Las 48 obras de dominio público ya tienen imagen real. La *Sainte-Victoire* es la versión vertical de c. 1904–06 (colección Pearlman, Princeton), no la de Filadelfia.
-2. Comprobar que funcionan los enlaces al MoMA (*Les Demoiselles d'Avignon*) y al SFMOMA (*Mujer con sombrero*) de los marcos de obras protegidas.
-3. Dar más contraste al texto de `.protected-frame` sobre los fondos claros.
+2. Todas las obras tienen ya imagen; la portada no usa ningún `.protected-frame` (se mantiene el estilo por si hiciera falta volver a él).
 4. Pulir la portada según lo que indique Raúl.
 5. Construir la página de sala (una por movimiento) y la ficha de obra.
 6. Más adelante: el explorador (muro con filtros por corriente, década, pintor y museo, además de línea temporal) y la colección personal de Raúl.
