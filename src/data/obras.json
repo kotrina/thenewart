@@ -477,7 +477,8 @@
     "porque": "Escándalo del Salón de Otoño de 1905",
     "ubicacion": "SFMOMA, San Francisco",
     "dominioPublico": false,
-    "imagen": null
+    "imagen": null,
+    "mostrarImagen": true
   },
   {
     "slug": "la-alegria-de-vivir-matisse",
