@@ -566,7 +566,8 @@
     "porque": "Cubismo analítico",
     "ubicacion": "Museo Pushkin, Moscú",
     "dominioPublico": false,
-    "imagen": null
+    "imagen": null,
+    "mostrarImagen": true
   },
   {
     "slug": "naturaleza-muerta-con-silla-de-rejilla-picasso",
