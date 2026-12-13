@@ -1,0 +1,189 @@
+{
+ "fuego-chimenea": {
+  "archivo": "/audio/fuego-chimenea.mp3",
+  "file": "File:Campfire sound ambience.ogg",
+  "page": "https://commons.wikimedia.org/wiki/File:Campfire_sound_ambience.ogg",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "author": "Glaneur de sons",
+  "cambios": "Convertido a MP3 mono, recortado a 45.0 s (original: 60.2 s) y con el volumen igualado",
+  "salas": [
+   "antecedentes"
+  ]
+ },
+ "reloj": {
+  "archivo": "/audio/reloj.mp3",
+  "file": "File:Clock ticking.ogg",
+  "page": "https://commons.wikimedia.org/wiki/File:Clock_ticking.ogg",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "author": "natalie",
+  "cambios": "Convertido a MP3 mono, recortado a 16.6 s (original: 18.1 s) y con el volumen igualado",
+  "salas": [
+   "antecedentes",
+   "cubismo"
+  ]
+ },
+ "salon-pasos": {
+  "archivo": "/audio/salon-pasos.mp3",
+  "file": "File:Church people walking steps with reverb.ogg",
+  "page": "https://commons.wikimedia.org/wiki/File:Church_people_walking_steps_with_reverb.ogg",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "author": "stephan",
+  "cambios": "Convertido a MP3 mono, recortado a 28.8 s (original: 30.3 s) y con el volumen igualado",
+  "salas": [
+   "academicismo",
+   "expresionismo"
+  ]
+ },
+ "murmullo": {
+  "archivo": "/audio/murmullo.mp3",
+  "file": "File:Restaurant ambience.ogg",
+  "page": "https://commons.wikimedia.org/wiki/File:Restaurant_ambience.ogg",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "author": "stephan",
+  "cambios": "Convertido a MP3 mono, recortado a 50.0 s (original: 76.3 s) y con el volumen igualado",
+  "salas": [
+   "academicismo",
+   "manet",
+   "expresionismo",
+   "dada"
+  ]
+ },
+ "campo-pajaros": {
+  "archivo": "/audio/campo-pajaros.mp3",
+  "file": "File:Birdsong mild sunny day.ogg",
+  "page": "https://commons.wikimedia.org/wiki/File:Birdsong_mild_sunny_day.ogg",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "author": "stephan",
+  "cambios": "Convertido a MP3 mono, recortado a 35.0 s (original: 36.5 s) y con el volumen igualado",
+  "salas": [
+   "realismo"
+  ]
+ },
+ "risas": {
+  "archivo": "/audio/risas.mp3",
+  "file": "File:72843 lonemonk approx-800-laughter-only-1.wav",
+  "page": "https://commons.wikimedia.org/wiki/File:72843_lonemonk_approx-800-laughter-only-1.wav",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "author": "lonemonk on freesound.org",
+  "cambios": "Convertido a MP3 mono, recortado a 12.3 s (original: 13.8 s) y con el volumen igualado",
+  "salas": [
+   "manet"
+  ]
+ },
+ "olas": {
+  "archivo": "/audio/olas.mp3",
+  "file": "File:WWS Smallwaves.ogg",
+  "page": "https://commons.wikimedia.org/wiki/File:WWS_Smallwaves.ogg",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "author": "Work With Sounds / Torsten Nilsson",
+  "cambios": "Convertido a MP3 mono, recortado a 45.0 s (original: 65.2 s) y con el volumen igualado",
+  "salas": [
+   "impresionismo",
+   "fauvismo"
+  ]
+ },
+ "gaviota-1": {
+  "archivo": "/audio/gaviota-1.mp3",
+  "file": "File:Gull 1.ogg",
+  "page": "https://commons.wikimedia.org/wiki/File:Gull_1.ogg",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "author": "avphillips",
+  "cambios": "Convertido a MP3 mono y con el volumen igualado",
+  "salas": [
+   "impresionismo"
+  ]
+ },
+ "gaviota-2": {
+  "archivo": "/audio/gaviota-2.mp3",
+  "file": "File:Gull 2.ogg",
+  "page": "https://commons.wikimedia.org/wiki/File:Gull_2.ogg",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "author": "avphillips",
+  "cambios": "Convertido a MP3 mono y con el volumen igualado",
+  "salas": [
+   "impresionismo"
+  ]
+ },
+ "cigarras": {
+  "archivo": "/audio/cigarras.mp3",
+  "file": "File:Cicadas in Greece.ogg",
+  "page": "https://commons.wikimedia.org/wiki/File:Cicadas_in_Greece.ogg",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "author": "Channel R",
+  "cambios": "Convertido a MP3 mono, recortado a 26.3 s (original: 27.8 s) y con el volumen igualado",
+  "salas": [
+   "postimpresionismo",
+   "fauvismo"
+  ]
+ },
+ "calle-coche-caballos": {
+  "archivo": "/audio/calle-coche-caballos.mp3",
+  "file": "File:2023-Mai-20 15h52min Wien Stephansplatz Ecke Schulerstraße Rotenturmgasse Fiaker anhalten einparken.ogg",
+  "page": "https://commons.wikimedia.org/wiki/File:2023-Mai-20_15h52min_Wien_Stephansplatz_Ecke_Schulerstra%C3%9Fe_Rotenturmgasse_Fiaker_anhalten_einparken.ogg",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "author": "DrTrumpet",
+  "cambios": "Convertido a MP3 mono, recortado a 9.1 s (original: 10.6 s) y con el volumen igualado",
+  "salas": [
+   "expresionismo"
+  ]
+ },
+ "lluvia": {
+  "archivo": "/audio/lluvia.mp3",
+  "file": "File:Rain on a veranda and t.ogg",
+  "page": "https://commons.wikimedia.org/wiki/File:Rain_on_a_veranda_and_t.ogg",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "author": "ezwa",
+  "cambios": "Convertido a MP3 mono, recortado a 28.5 s (original: 30.0 s) y con el volumen igualado",
+  "salas": [
+   "cubismo"
+  ]
+ },
+ "maquina-vapor": {
+  "archivo": "/audio/maquina-vapor.mp3",
+  "file": "File:Steam engine.ogg",
+  "page": "https://commons.wikimedia.org/wiki/File:Steam_engine.ogg",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "author": "aradlaw",
+  "cambios": "Convertido a MP3 mono, recortado a 43.9 s (original: 45.4 s) y con el volumen igualado",
+  "salas": [
+   "futurismo"
+  ]
+ },
+ "obras": {
+  "archivo": "/audio/obras.mp3",
+  "file": "File:Construction.ogg",
+  "page": "https://commons.wikimedia.org/wiki/File:Construction.ogg",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "author": "Dsw4",
+  "cambios": "Convertido a MP3 mono, recortado a 60.0 s (original: 184.7 s) y con el volumen igualado",
+  "salas": [
+   "futurismo"
+  ]
+ },
+ "ragtime": {
+  "archivo": "/audio/ragtime.mp3",
+  "file": "File:\"A Certain Party Rag\", by Tom Kelley (1910, Ragtime piano).oga",
+  "page": "https://commons.wikimedia.org/wiki/File:%22A_Certain_Party_Rag%22,_by_Tom_Kelley_(1910,_Ragtime_piano).oga",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "author": "Tom Kelley",
+  "cambios": "Convertido a MP3 mono, recortado a 174.6 s (original: 176.1 s) y con el volumen igualado",
+  "salas": [
+   "dada"
+  ]
+ }
+}

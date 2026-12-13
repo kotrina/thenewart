@@ -56,6 +56,8 @@ Los textos de cada capítulo de la portada los redactó Claude y Raúl los dio p
 - `src/data/creditos-imagenes.json`: origen de cada imagen.
 - `public/obras/`: imágenes reales de las obras.
 - `public/images/`: imágenes provisionales de Juice.
+- `src/scripts/ambiente.js`: ambiente sonoro de la portada (una escena por sala, con fundidos al hacer scroll). Parte de los sonidos se generan con Web Audio y el resto son grabaciones.
+- `public/audio/`: grabaciones del ambiente sonoro (MP3 mono, de Wikimedia Commons). El origen y la licencia de cada una están en `src/data/creditos-audio.json`; las CC BY y CC BY-SA exigen citar al autor en la web.
 
 ## Comandos
 

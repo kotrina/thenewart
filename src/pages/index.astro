@@ -1623,60 +1623,10 @@
         if (e.key === 'Escape' && modal.classList.contains('is-open')) closeModal();
       });
 
-      // 4. Subtle Web Audio API gallery ambient tone on sound button click
-      let audioCtx = null;
-      let activeOsc = null;
-      let activeGain = null;
-      let activeBtn = null;
-
-      function stopAudio() {
-        if (activeGain && audioCtx) {
-          activeGain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.3);
-        }
-        if (activeOsc && audioCtx) {
-          activeOsc.stop(audioCtx.currentTime + 0.32);
-        }
-        if (activeBtn) activeBtn.classList.remove('is-playing');
-        activeOsc = null;
-        activeGain = null;
-        activeBtn = null;
-      }
-
-      document.querySelectorAll('.btn-sound').forEach(function (btn, idx) {
-        btn.addEventListener('click', function () {
-          try {
-            if (activeBtn === btn) {
-              stopAudio();
-              return;
-            }
-            stopAudio();
-            const AudioContext = window.AudioContext || window.webkitAudioContext;
-            if (!AudioContext) return;
-            if (!audioCtx) audioCtx = new AudioContext();
-            if (audioCtx.state === 'suspended') audioCtx.resume();
-
-            const freqs = [196, 220, 233.08, 261.63, 293.66, 311.13, 329.63, 349.23, 392, 415.3, 440, 466.16, 523.25];
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.type = 'sine';
-            osc.frequency.value = freqs[idx % freqs.length];
-            gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
-            gain.gain.exponentialRampToValueAtTime(0.035, audioCtx.currentTime + 0.4);
-
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-            osc.start();
-
-            activeOsc = osc;
-            activeGain = gain;
-            activeBtn = btn;
-            btn.classList.add('is-playing');
-          } catch (err) {
-            // Audio unavailable
-          }
-        });
-      });
     })();
+  </script>
+  <script>
+    import '../scripts/ambiente.js';
   </script>
 </body>
 </html>
