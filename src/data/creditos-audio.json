@@ -1,16 +1,4 @@
 {
- "fuego-chimenea": {
-  "archivo": "/audio/fuego-chimenea.mp3",
-  "file": "File:Campfire sound ambience.ogg",
-  "page": "https://commons.wikimedia.org/wiki/File:Campfire_sound_ambience.ogg",
-  "license": "CC BY 3.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-  "author": "Glaneur de sons",
-  "cambios": "Convertido a MP3 mono, recortado a 45.0 s (original: 60.2 s) y con el volumen igualado",
-  "salas": [
-   "antecedentes"
-  ]
- },
  "reloj": {
   "archivo": "/audio/reloj.mp3",
   "file": "File:Clock ticking.ogg",
@@ -135,6 +123,7 @@
   "author": "DrTrumpet",
   "cambios": "Convertido a MP3 mono, recortado a 9.1 s (original: 10.6 s) y con el volumen igualado",
   "salas": [
+   "antecedentes",
    "expresionismo"
   ]
  },

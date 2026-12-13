@@ -15,7 +15,7 @@ const MASTER = 0.9;
 //        { shots: [urls], every: [min, max], gain }  grabación suelta cada cierto tiempo
 const A = (name) => '/audio/' + name + '.mp3';
 const ESCENAS = {
-  antecedentes: [{ file: A('fuego-chimenea'), gain: 0.7 }, { file: A('reloj'), gain: 0.3 }],
+  antecedentes: [{ file: A('reloj'), gain: 0.55 }, { shots: [A('calle-coche-caballos')], every: [8, 18], gain: 0.4 }],
   academicismo: [{ file: A('murmullo'), gain: 0.45 }, { file: A('salon-pasos'), gain: 0.5 }],
   realismo: [{ file: A('campo-pajaros'), gain: 0.6 }, { gen: 'viento', gain: 0.12 }, { gen: 'campana', gain: 0.25 }],
   manet: [{ file: A('murmullo'), gain: 0.55 }, { shots: [A('risas')], every: [7, 18], gain: 0.55 }],
