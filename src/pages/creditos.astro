@@ -1,0 +1,256 @@
+---
+// Créditos de las imágenes y los sonidos. Mismo sistema visual que la portada.
+import obras from '../data/obras.json';
+import pintores from '../data/pintores.json';
+import salas from '../data/salas.json';
+import creditosImagenes from '../data/creditos-imagenes.json';
+import creditosAudio from '../data/creditos-audio.json';
+
+const pintorDe = Object.fromEntries(pintores.map((p) => [p.slug, p]));
+
+// Texto público de la licencia de cada imagen (sin las notas internas del JSON)
+function licenciaImagen(obra) {
+  const pintor = pintorDe[obra.pintor];
+  if (obra.slug === 'la-fuente-duchamp') {
+    return 'Fotografía de Alfred Stieglitz (1917), la única imagen del original, que se perdió. Obra protegida en España hasta ' + pintor.libreDesde + '.';
+  }
+  if (pintor && !pintor.dominioPublico) {
+    let texto = 'Obra protegida por derechos de autor en España hasta ' + pintor.libreDesde + '.';
+    if (obra.slug === 'la-alegria-de-vivir-matisse') texto += ' Fotografía de sala de la Barnes Foundation (rverc, Flickr).';
+    return texto;
+  }
+  const c = creditosImagenes[obra.slug] || {};
+  return c.license === 'CC0' ? 'CC0 (dominio público)' : 'Dominio público';
+}
+
+const grupos = salas.map((sala) => ({
+  sala,
+  obras: obras
+    .filter((o) => o.sala === sala.id)
+    .map((o) => ({
+      ...o,
+      autor: pintorDe[o.pintor]?.nombre ?? '',
+      licencia: licenciaImagen(o),
+      page: creditosImagenes[o.slug]?.page ?? null,
+    })),
+})).filter((g) => g.obras.length);
+
+// Las salas del audio usan el id de sección de la portada (p. ej. «realismo»)
+const nombreSala = (id) => (salas.find((s) => s.slug === id) || salas.find((s) => s.slug.startsWith(id) || s.slug.endsWith(id)))?.nombre ?? id;
+const licenciaTexto = (l) => (/^public domain$/i.test(l) ? 'Dominio público' : l);
+const sonidos = Object.entries(creditosAudio).map(([slug, a]) => ({
+  slug,
+  ...a,
+  titulo: a.file.replace(/^File:/, '').replace(/\.[a-z0-9]+$/i, ''),
+  licencia: licenciaTexto(a.license),
+  salasTexto: a.salas.map(nombreSala).join(', '),
+}));
+---
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Créditos — 1863</title>
+  <meta name="description" content="Origen y licencia de las imágenes y los sonidos de 1863.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ground: #200505;
+      --ink: #efeeee;
+      --muted: #999999;
+      --rule-essay: rgba(119, 119, 119, 0.4);
+      --margin: 30px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      background-color: var(--ground);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 300;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+
+    .nav {
+      position: absolute;
+      top: 30px;
+      right: 30px;
+      display: flex;
+      gap: 25px;
+    }
+    .nav a {
+      font-size: 14px;
+      line-height: 18px;
+      text-decoration: none;
+      opacity: 0.6;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      transition: opacity 150ms ease;
+    }
+    .nav a:hover, .nav a:focus-visible { opacity: 1; }
+
+    .page-head {
+      padding: 160px var(--margin) 120px;
+    }
+    .page-kicker {
+      font-size: 14px;
+      line-height: 18px;
+      color: var(--muted);
+    }
+    .page-title {
+      font-size: 120px;
+      line-height: 1;
+      font-weight: 600;
+      letter-spacing: -5px;
+      margin-top: 12px;
+      background-color: #703030;
+      background-image: repeating-linear-gradient(to bottom, #481919 0px, #481919 2px, #8c3a3a 2px, #8c3a3a 4px, #2d0a0a 4px, #2d0a0a 6px, #703030 6px, #703030 8px);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .page-intro {
+      max-width: 470px;
+      margin-top: 30px;
+      font-size: 18px;
+      line-height: 22.5px;
+      letter-spacing: -0.3px;
+    }
+
+    .section {
+      padding: 0 var(--margin) 120px;
+    }
+    .rule {
+      height: 1px;
+      background-color: var(--rule-essay);
+      margin-bottom: 30px;
+    }
+    .grid {
+      display: flex;
+      align-items: flex-start;
+      gap: 30px;
+    }
+    .label {
+      flex: 0 0 16.6%;
+      max-width: 231px;
+      min-width: 180px;
+      font-size: 14px;
+      line-height: 18px;
+    }
+    .label span { display: block; color: var(--muted); margin-top: 2px; }
+    .reading { flex: 1; max-width: 700px; }
+    .section-title {
+      font-size: 24px;
+      line-height: 28px;
+      font-weight: 400;
+      letter-spacing: -0.5px;
+      margin-bottom: 22px;
+    }
+    .group + .group { margin-top: 36px; }
+    .group-name {
+      font-size: 14px;
+      line-height: 18px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .list { list-style: none; }
+    .item {
+      padding: 12px 0;
+      border-top: 1px solid rgba(119, 119, 119, 0.2);
+      font-size: 15px;
+      line-height: 20px;
+    }
+    .item-title { font-weight: 400; }
+    .item-meta { color: var(--muted); font-size: 14px; line-height: 19px; margin-top: 3px; }
+    .item-meta a { text-underline-offset: 2px; }
+
+    .foot {
+      padding: 0 var(--margin) 160px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 700px) {
+      :root { --margin: 20px; }
+      .nav { top: 20px; left: 20px; right: auto; gap: 18px; }
+      .nav a { font-size: 12px; }
+      .page-head { padding: 110px var(--margin) 80px; }
+      .page-title { font-size: 72px; letter-spacing: -3px; }
+      .page-intro { font-size: 16px; line-height: 20px; }
+      .grid { flex-direction: column; gap: 16px; }
+      .label { flex: none; max-width: none; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav" aria-label="Navegación principal">
+    <a href="/">Recorrido</a>
+    <a href="/#antecedentes">Explorar</a>
+    <a href="/#epilogo">Colección</a>
+  </nav>
+
+  <header class="page-head">
+    <div class="page-kicker">1863</div>
+    <h1 class="page-title">Créditos</h1>
+    <p class="page-intro">De dónde salen las imágenes de las obras y los sonidos del recorrido, con su autor y su licencia.</p>
+  </header>
+
+  <main>
+    <section class="section" aria-labelledby="sonidos">
+      <div class="rule"></div>
+      <div class="grid">
+        <div class="label">Sonidos<span>{sonidos.length} grabaciones</span></div>
+        <div class="reading">
+          <h2 class="section-title" id="sonidos">El ambiente sonoro</h2>
+          <p class="item-meta" style="margin-bottom: 18px;">El viento, el mar, la campana y el tono grave de Abstracción se generan en el navegador. El resto son grabaciones de Wikimedia Commons, convertidas a MP3 mono, recortadas y con el volumen igualado.</p>
+          <ul class="list">
+            {sonidos.map((s) => (
+              <li class="item">
+                <div class="item-title">{s.titulo}</div>
+                <div class="item-meta">
+                  {s.author} · {s.licenseUrl ? <a href={s.licenseUrl} rel="license noopener" target="_blank">{s.licencia}</a> : s.licencia} · <a href={s.page} rel="noopener" target="_blank">Wikimedia Commons</a>
+                  <br>Suena en: {s.salasTexto}. {s.cambios}.
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="imagenes">
+      <div class="rule"></div>
+      <div class="grid">
+        <div class="label">Imágenes<span>{obras.length} obras</span></div>
+        <div class="reading">
+          <h2 class="section-title" id="imagenes">Las obras</h2>
+          {grupos.map((g) => (
+            <div class="group">
+              <h3 class="group-name">{g.sala.nombre}</h3>
+              <ul class="list">
+                {g.obras.map((o) => (
+                  <li class="item">
+                    <div class="item-title">{o.titulo}</div>
+                    <div class="item-meta">
+                      {o.autor}, {o.anio} · {o.ubicacion}
+                      <br>{o.licencia}{o.page && <> · <a href={o.page} rel="noopener" target="_blank">Wikimedia Commons</a></>}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <a href="/">Volver al recorrido</a>
+  </footer>
+</body>
+</html>

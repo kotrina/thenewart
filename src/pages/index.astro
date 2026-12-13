@@ -181,7 +181,8 @@
     .essay-years,
     .essay-title,
     .essay-body,
-    .closing-line {
+    .closing-line,
+    .credits-link {
       text-shadow: 0 0 3px var(--ground), 0 0 12px var(--ground), 0 0 28px var(--ground);
     }
 
@@ -527,6 +528,21 @@
     .closing-line.is-visible {
       opacity: 1;
       transform: translateY(0);
+    }
+
+    .credits-link {
+      display: inline-block;
+      margin-top: 120px;
+      font-size: 14px;
+      line-height: 18px;
+      color: var(--muted);
+      text-underline-offset: 3px;
+      transition: color 150ms ease;
+    }
+
+    .credits-link:hover,
+    .credits-link:focus-visible {
+      color: var(--ink);
     }
 
     /* Lightbox / Room detail modal */
@@ -1338,6 +1354,7 @@
     <!-- Closing -->
     <footer class="closing-wrap">
       <p class="closing-line">Entre la Venus de Cabanel y el Cuadrado negro pasan cincuenta y dos años.</p>
+      <a class="credits-link" href="/creditos">Créditos de imágenes y sonidos</a>
     </footer>
   </main>
 
