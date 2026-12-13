@@ -530,6 +530,37 @@
       transform: translateY(0);
     }
 
+    /* Botón fijo del ambiente sonoro */
+    .ctrl-disc.sound-toggle {
+      position: fixed;
+      right: 30px;
+      bottom: 30px;
+      width: 40px;
+      height: 40px;
+      z-index: 110;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    .ctrl-disc.sound-toggle[hidden] {
+      display: none;
+    }
+
+    .ctrl-disc.sound-toggle svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .sound-toggle.is-muted {
+      opacity: 0.75;
+    }
+
+    @media (max-width: 700px) {
+      .ctrl-disc.sound-toggle {
+        right: 20px;
+        bottom: 20px;
+      }
+    }
+
     .credits-link {
       display: inline-block;
       margin-top: 120px;
@@ -813,6 +844,9 @@
 </head>
 <body>
 
+  <!-- Ambiente sonoro: botón fijo para activarlo o silenciarlo -->
+  <button class="ctrl-disc sound-toggle" type="button" aria-pressed="false" aria-label="Activar el sonido" hidden></button>
+
   <!-- Año de fondo (contador con parallax) -->
   <div class="year-backdrop" aria-hidden="true">
     <div class="year-counter" id="year-counter">1863</div>
@@ -865,9 +899,6 @@
           <span class="caption-title">La gran odalisca</span>
           <span class="caption-meta">Ingres, 1814</span>
         </div>
-        <button class="ctrl-disc btn-sound" type="button" aria-label="Escuchar audio de la sala">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
-        </button>
         <button class="ctrl-disc btn-expand" type="button" aria-label="Ver obra a pantalla completa">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
         </button>
@@ -905,9 +936,6 @@
           <span class="caption-title">El nacimiento de Venus</span>
           <span class="caption-meta">Alexandre Cabanel, 1863</span>
         </div>
-        <button class="ctrl-disc btn-sound" type="button" aria-label="Escuchar audio de la sala">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
-        </button>
         <button class="ctrl-disc btn-expand" type="button" aria-label="Ver obra a pantalla completa">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
         </button>
@@ -945,9 +973,6 @@
           <span class="caption-title">Un entierro en Ornans</span>
           <span class="caption-meta">Gustave Courbet, 1849–50</span>
         </div>
-        <button class="ctrl-disc btn-sound" type="button" aria-label="Escuchar audio de la sala">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
-        </button>
         <button class="ctrl-disc btn-expand" type="button" aria-label="Ver obra a pantalla completa">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
         </button>
@@ -986,9 +1011,6 @@
           <span class="caption-title">Olympia</span>
           <span class="caption-meta">Édouard Manet, 1863</span>
         </div>
-        <button class="ctrl-disc btn-sound" type="button" aria-label="Escuchar audio de la sala">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
-        </button>
         <button class="ctrl-disc btn-expand" type="button" aria-label="Ver obra a pantalla completa">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
         </button>
@@ -1025,9 +1047,6 @@
           <span class="caption-title">Impresión, sol naciente</span>
           <span class="caption-meta">Claude Monet, 1872</span>
         </div>
-        <button class="ctrl-disc btn-sound" type="button" aria-label="Escuchar audio de la sala">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
-        </button>
         <button class="ctrl-disc btn-expand" type="button" aria-label="Ver obra a pantalla completa">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
         </button>
@@ -1064,9 +1083,6 @@
           <span class="caption-title">La montaña Sainte-Victoire</span>
           <span class="caption-meta">Paul Cézanne, c. 1904–06</span>
         </div>
-        <button class="ctrl-disc btn-sound" type="button" aria-label="Escuchar audio de la sala">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
-        </button>
         <button class="ctrl-disc btn-expand" type="button" aria-label="Ver obra a pantalla completa">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
         </button>
@@ -1104,9 +1120,6 @@
           <span class="caption-title">El grito</span>
           <span class="caption-meta">Edvard Munch, 1893</span>
         </div>
-        <button class="ctrl-disc btn-sound" type="button" aria-label="Escuchar audio de la sala">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
-        </button>
         <button class="ctrl-disc btn-expand" type="button" aria-label="Ver obra a pantalla completa">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
         </button>
@@ -1143,9 +1156,6 @@
           <span class="caption-title">Mujer con sombrero</span>
           <span class="caption-meta">Henri Matisse, 1905</span>
         </div>
-        <button class="ctrl-disc btn-sound" type="button" aria-label="Escuchar audio de la sala">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
-        </button>
         <button class="ctrl-disc btn-expand" type="button" aria-label="Ver obra a pantalla completa">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
         </button>
@@ -1182,9 +1192,6 @@
           <span class="caption-title">Calle, Dresde</span>
           <span class="caption-meta">Ernst Ludwig Kirchner, 1908</span>
         </div>
-        <button class="ctrl-disc btn-sound" type="button" aria-label="Escuchar audio de la sala">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
-        </button>
         <button class="ctrl-disc btn-expand" type="button" aria-label="Ver obra a pantalla completa">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
         </button>
@@ -1223,9 +1230,6 @@
           <span class="caption-title">Les Demoiselles d'Avignon</span>
           <span class="caption-meta">Pablo Picasso, 1907</span>
         </div>
-        <button class="ctrl-disc btn-sound" type="button" aria-label="Escuchar audio de la sala">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
-        </button>
         <button class="ctrl-disc btn-expand" type="button" aria-label="Ver obra a pantalla completa">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
         </button>
@@ -1263,9 +1267,6 @@
           <span class="caption-title">La ciudad se levanta</span>
           <span class="caption-meta">Umberto Boccioni, 1910</span>
         </div>
-        <button class="ctrl-disc btn-sound" type="button" aria-label="Escuchar audio de la sala">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
-        </button>
         <button class="ctrl-disc btn-expand" type="button" aria-label="Ver obra a pantalla completa">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
         </button>
@@ -1303,9 +1304,6 @@
           <span class="caption-title">Cuadrado negro</span>
           <span class="caption-meta">Kazimir Malevich, 1915</span>
         </div>
-        <button class="ctrl-disc btn-sound" type="button" aria-label="Escuchar audio de la sala">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
-        </button>
         <button class="ctrl-disc btn-expand" type="button" aria-label="Ver obra a pantalla completa">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
         </button>
@@ -1342,9 +1340,6 @@
           <span class="caption-title">La fuente</span>
           <span class="caption-meta">Marcel Duchamp, 1917</span>
         </div>
-        <button class="ctrl-disc btn-sound" type="button" aria-label="Escuchar audio de la sala">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
-        </button>
         <button class="ctrl-disc btn-expand" type="button" aria-label="Ver obra a pantalla completa">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
         </button>

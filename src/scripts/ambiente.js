@@ -124,7 +124,7 @@ const GEN = {
   },
 
   campana(out) {
-    return every(14, 26, () => bell(out));
+    return every(14, 26, () => { if (ctx.state === 'running') bell(out); });
   },
 
   tono(out) {
@@ -199,6 +199,7 @@ function playFile(out, url) {
 function playShots(out, urls, [minS, maxS]) {
   urls.forEach(loadFile);
   return every(minS, maxS, () => {
+    if (ctx.state !== 'running') return; // si no, se acumularían y sonarían de golpe
     const url = urls[Math.floor(Math.random() * urls.length)];
     loadFile(url).then((buf) => {
       if (!buf) return;
@@ -273,46 +274,95 @@ window.addEventListener('scroll', () => {
   });
 }, { passive: true });
 
-// ---------- botones ----------
+// ---------- botón fijo y arranque ----------
+// El sonido está activado por defecto. Los navegadores no dejan sonar nada
+// hasta que el usuario interactúa (clic, toque o tecla; el scroll no cuenta),
+// así que si al cargar está bloqueado, arranca con la primera interacción.
+// Si el usuario lo silencia, se recuerda para las próximas visitas.
 
-const buttons = Array.from(document.querySelectorAll('.btn-sound'));
-const ICON_ON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="22" y1="9" x2="16" y2="15"></line><line x1="16" y1="9" x2="22" y2="15"></line></svg>';
-const ICON_OFF = buttons.length ? buttons[0].innerHTML : '';
+const KEY = '1863-sonido';
+const button = document.querySelector('.sound-toggle');
+const ICON = {
+  on: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>',
+  off: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="22" y1="9" x2="16" y2="15"></line><line x1="16" y1="9" x2="22" y2="15"></line></svg>',
+};
 
-function render() {
-  buttons.forEach((b) => {
-    b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    b.setAttribute('aria-label', on ? 'Silenciar el ambiente sonoro' : 'Escuchar el ambiente sonoro de la sala');
-    b.innerHTML = on ? ICON_ON : ICON_OFF;
-  });
+let wanted = true;
+try { wanted = localStorage.getItem(KEY) !== 'off'; } catch (e) { /* sin almacenamiento */ }
+
+function audible() {
+  return on && ctx && ctx.state === 'running';
 }
 
-function toggle() {
-  if (!ctx) {
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return;
-    ctx = new AC();
-    master = ctx.createGain();
-    master.gain.value = MASTER;
-    master.connect(ctx.destination);
-  }
-  on = !on;
-  if (on) {
-    ctx.resume();
-    current = null;
-    goTo(activeSala());
-  } else {
-    const was = current;
-    current = null;
-    stopScene(was);
-  }
+function render() {
+  if (!button) return;
+  const sounding = audible();
+  button.innerHTML = sounding ? ICON.on : ICON.off;
+  button.classList.toggle('is-muted', !sounding);
+  button.setAttribute('aria-pressed', sounding ? 'true' : 'false');
+  button.setAttribute('aria-label', sounding ? 'Silenciar el sonido' : 'Activar el sonido');
+}
+
+function ensureContext() {
+  if (ctx) return true;
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return false;
+  ctx = new AC();
+  master = ctx.createGain();
+  master.gain.value = MASTER;
+  master.connect(ctx.destination);
+  ctx.addEventListener('statechange', render);
+  return true;
+}
+
+function start() {
+  if (!ensureContext()) return;
+  on = true;
+  ctx.resume().then(render, render);
+  current = null;
+  goTo(activeSala());
   render();
 }
 
-buttons.forEach((b) => b.addEventListener('click', (e) => {
-  e.stopPropagation();
-  toggle();
-}));
+function stop() {
+  on = false;
+  const was = current;
+  current = null;
+  stopScene(was);
+  render();
+}
+
+function remember(value) {
+  try { localStorage.setItem(KEY, value); } catch (e) { /* sin almacenamiento */ }
+}
+
+if (button) {
+  button.hidden = !(window.AudioContext || window.webkitAudioContext);
+  button.addEventListener('click', () => {
+    if (audible()) {
+      wanted = false;
+      remember('off');
+      stop();
+    } else {
+      wanted = true;
+      remember('on');
+      start();
+    }
+  });
+}
+
+// Primera interacción en cualquier parte de la página (menos el propio botón)
+const GESTURES = ['pointerdown', 'keydown', 'touchend'];
+function onFirstGesture(e) {
+  if (button && button.contains(e.target)) return;
+  if (wanted && !audible()) start();
+  if (audible() || !wanted) GESTURES.forEach((t) => window.removeEventListener(t, onFirstGesture, true));
+}
+
+if (wanted && ensureContext()) {
+  start(); // suena ya si el navegador lo permite
+  GESTURES.forEach((t) => window.addEventListener(t, onFirstGesture, true));
+}
 render();
 
 // Pausa si la pestaña queda en segundo plano
