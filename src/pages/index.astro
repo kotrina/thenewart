@@ -1438,6 +1438,7 @@
         if (!counter || !essays.length) return;
 
         const START_YEAR = 1863;
+        const END_YEAR = 1917;
         const essayYears = essays.map(function (section) {
           const el = section.querySelector('.essay-years');
           const match = el ? el.textContent.match(/\d{4}/) : null;
@@ -1468,6 +1469,13 @@
             prevYear = essayYears[i];
             prevDrift = -drift;
           });
+          // Tramo final: tras el epílogo, el contador llega a 1917 (La fuente) en el cierre
+          const closing = document.querySelector('.closing-wrap');
+          if (closing) {
+            const closingTop = closing.getBoundingClientRect().top + y0;
+            const end = Math.max(prevEnd + 1, closingTop - vh * 0.5);
+            segments.push([prevEnd, end, prevYear, END_YEAR, prevDrift, drift]);
+          }
           update();
         }
 
