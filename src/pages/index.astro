@@ -149,6 +149,9 @@
     /* Año de fondo: contador fijo con parallax tras los textos */
     .hero {
       z-index: 1;
+      background-color: transparent;
+      overflow-x: clip;
+      overflow-y: visible;
     }
 
     .hero-title-wrap {
@@ -169,7 +172,17 @@
       justify-content: center;
       overflow: hidden;
       pointer-events: none;
-      opacity: 0.3;
+      opacity: 0;
+    }
+
+    /* Halo oscuro para que el texto se lea sobre el año de fondo */
+    .intro,
+    .essay-movement,
+    .essay-years,
+    .essay-title,
+    .essay-body,
+    .closing-line {
+      text-shadow: 0 0 3px var(--ground), 0 0 12px var(--ground), 0 0 28px var(--ground);
     }
 
     .year-counter {
@@ -1439,6 +1452,8 @@
 
         const START_YEAR = 1863;
         const END_YEAR = 1917;
+        const YEAR_ALPHA = 0.6;
+        const backdrop = counter.parentElement;
         const essayYears = essays.map(function (section) {
           const el = section.querySelector('.essay-years');
           const match = el ? el.textContent.match(/\d{4}/) : null;
@@ -1448,13 +1463,17 @@
         // Tramos: [inicio, fin, añoDesde, añoHasta, derivaDesde, derivaHasta]
         let segments = [];
         let drift = 0;
+        let heroLock = 0;
 
         function measure() {
           const vh = window.innerHeight || 800;
           const y0 = window.scrollY || window.pageYOffset;
           drift = vh * 0.07;
           segments = [];
-          let prevEnd = 0;
+          // Mientras se va la portada, el contador se queda en 1863
+          heroLock = hero ? (hero.offsetHeight || 790) * 0.55 : 0;
+          segments.push([0, heroLock, START_YEAR, START_YEAR, 0, 0]);
+          let prevEnd = heroLock;
           let prevYear = START_YEAR;
           let prevDrift = 0;
           essays.forEach(function (section, i) {
@@ -1512,13 +1531,19 @@
           }
 
           setYear(year);
+
+          // El 1863 de la portada se queda en el centro y se funde con el año de fondo
+          const reveal = heroLock ? Math.max(0, Math.min(1, y / heroLock)) : 1;
+          backdrop.style.opacity = (YEAR_ALPHA * reveal).toFixed(3);
+          if (heroWrap) heroWrap.style.opacity = (1 - reveal).toFixed(3);
           if (!reducedMotion) {
             counter.style.transform = 'translate3d(0,' + offset.toFixed(1) + 'px,0) scaleX(var(--sx))';
             if (heroWrap && hero) {
+              const vh = window.innerHeight || 800;
               const h = hero.offsetHeight || 790;
-              const p = Math.max(0, Math.min(1, y / h));
-              heroWrap.style.transform = 'translate3d(0,' + (y * 0.45).toFixed(1) + 'px,0)';
-              heroWrap.style.opacity = (1 - p * 1.1).toFixed(3);
+              const lockY = Math.min(y, heroLock);
+              const shift = lockY + (vh / 2 - h / 2) * reveal;
+              heroWrap.style.transform = 'translate3d(0,' + shift.toFixed(1) + 'px,0)';
             }
           }
         }
