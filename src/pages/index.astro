@@ -399,7 +399,8 @@
     .painting-stage {
       width: 100%;
       height: 100%;
-      padding: 30px 10%;
+      /* abajo se reserva sitio para el pie (título, autor y botón), que va bajo el cuadro */
+      padding: 30px 10% 96px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -407,7 +408,7 @@
     }
 
     .canvas-panel.epilogue .painting-stage {
-      padding: 30px 12%;
+      padding: 30px 12% 96px;
     }
 
     .painting-img {
@@ -742,7 +743,7 @@
 
       .painting-stage,
       .canvas-panel.epilogue .painting-stage {
-        padding: 16px 8%;
+        padding: 16px 8% 56px;
       }
 
       .canvas-controls {
