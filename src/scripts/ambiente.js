@@ -217,6 +217,7 @@ function playShots(out, urls, [minS, maxS]) {
 function startScene(id) {
   const layers = ESCENAS[id];
   if (!layers) return;
+  if (scenes[id]) stopScene(id); // nunca dos copias de la misma escena
   const out = ctx.createGain();
   out.gain.value = 0;
   out.connect(master);
@@ -317,8 +318,9 @@ function ensureContext() {
 
 function start() {
   if (!ensureContext()) return;
-  on = true;
   ctx.resume().then(render, render);
+  if (on) { render(); return; } // ya estaba en marcha (p. ej., esperando a que el navegador lo permita)
+  on = true;
   current = null;
   goTo(activeSala());
   render();
@@ -326,9 +328,8 @@ function start() {
 
 function stop() {
   on = false;
-  const was = current;
   current = null;
-  stopScene(was);
+  Object.keys(scenes).forEach(stopScene); // todas, también las que se están fundiendo
   render();
 }
 
