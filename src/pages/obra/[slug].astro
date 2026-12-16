@@ -86,8 +86,6 @@ const etiqueta = (o) => `${o.titulo}, ${pintorDe[o.pintor]?.nombre ?? ''}`;
     .obra-block { padding-bottom: 140px; position: relative; z-index: 1; }
     .obra-block .essay-body { max-width: 520px; font-size: 20px; line-height: 27px; }
     .obra-block .essay-reading { max-width: 560px; }
-    .obra-role .essay-body { font-size: 24px; line-height: 31px; letter-spacing: -0.5px; max-width: 600px; }
-    .obra-role .essay-reading { max-width: 640px; }
 
     .obra-data { display: grid; grid-template-columns: 150px 1fr; max-width: 640px; font-size: 15px; line-height: 21px; }
     .obra-data dt, .obra-data dd { padding: 12px 0; border-top: 1px solid rgba(119, 119, 119, 0.25); }
@@ -104,7 +102,6 @@ const etiqueta = (o) => `${o.titulo}, ${pintorDe[o.pintor]?.nombre ?? ''}`;
       .obra-head { padding: 90px var(--margin) 90px; }
       .obra-block { padding-bottom: 90px; }
       .obra-block .essay-body { font-size: 17px; line-height: 23px; }
-      .obra-role .essay-body { font-size: 20px; line-height: 26px; }
       .obra-data { grid-template-columns: 110px 1fr; font-size: 14px; }
     }
   </style>
