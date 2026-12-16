@@ -1,0 +1,783 @@
+---
+// Página de sala: una por movimiento. Mismo sistema visual que la portada
+// (granate, Inter, año rayado de fondo, obras a pantalla completa con pie).
+import salas from '../../data/salas.json';
+import obras from '../../data/obras.json';
+import pintores from '../../data/pintores.json';
+
+export function getStaticPaths() {
+  return salas.map((sala) => ({ params: { slug: sala.slug } }));
+}
+
+const { slug } = Astro.params;
+const i = salas.findIndex((s) => s.slug === slug);
+const sala = salas[i];
+const anterior = salas[i - 1] ?? null;
+const siguiente = salas[i + 1] ?? null;
+
+const pintorDe = Object.fromEntries(pintores.map((p) => [p.slug, p]));
+const primerAnio = (texto) => parseInt((String(texto).match(/\d{4}/) || ['0'])[0], 10);
+
+const lista = obras
+  .filter((o) => o.sala === sala.id)
+  .map((o, orden) => {
+    const pintor = pintorDe[o.pintor];
+    const conImagen = o.dominioPublico || o.mostrarImagen === true;
+    return {
+      ...o,
+      orden,
+      autor: pintor?.nombre ?? '',
+      vida: pintor?.vida ?? '',
+      libreDesde: pintor?.libreDesde ?? null,
+      year: primerAnio(o.anio),
+      conImagen,
+      src: `/obras/${o.slug}.jpg`,
+    };
+  })
+  .sort((a, b) => a.year - b.year || a.orden - b.orden);
+
+const anioInicio = primerAnio(sala.anios);
+const numero = sala.id;
+const total = String(salas.length).padStart(2, '0');
+const descripcion = `${sala.nombre} (${sala.anios}): ${sala.texto[0]}`;
+---
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{sala.nombre} ({sala.anios}) — 1863</title>
+  <meta name="description" content={descripcion}>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;300;400;600;700&display=swap" rel="stylesheet">
+  <style is:global>
+    :root {
+      --ground: #200505;
+      --ink: #efeeee;
+      --muted: #999999;
+      --rule-canvas: rgba(170, 170, 170, 0.4);
+      --rule-essay: rgba(119, 119, 119, 0.4);
+      --btn-bg: #ffffff;
+      --btn-hover: #efeeee;
+      --btn-ink: #222222;
+      --pill-bg: #240808;
+      --margin: 30px;
+      --stripes: repeating-linear-gradient(to bottom, #481919 0px, #481919 2px, #8c3a3a 2px, #8c3a3a 4px, #2d0a0a 4px, #2d0a0a 6px, #703030 6px, #703030 8px);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      background-color: var(--ground);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 300;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      scroll-behavior: smooth;
+    }
+
+    body { background-color: var(--ground); color: var(--ink); overflow-x: hidden; width: 100%; }
+    a { color: inherit; }
+
+    /* Navegación */
+    .nav {
+      position: absolute;
+      top: 30px;
+      right: 30px;
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      z-index: 10;
+    }
+    .nav a {
+      font-size: 14px;
+      line-height: 18px;
+      color: var(--ink);
+      text-decoration: none;
+      opacity: 0.6;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      transition: opacity 150ms ease;
+    }
+    .nav a.active, .nav a:hover, .nav a:focus-visible { opacity: 1; outline: none; }
+    .nav-home {
+      position: absolute;
+      top: 30px;
+      left: 30px;
+      z-index: 10;
+      font-size: 14px;
+      line-height: 18px;
+      font-weight: 600;
+      letter-spacing: -0.2px;
+      text-decoration: none;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      opacity: 0.85;
+    }
+    .nav-home:hover, .nav-home:focus-visible { opacity: 1; outline: none; }
+
+    /* Año de fondo: contador fijo que avanza con cada obra */
+    .year-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      pointer-events: none;
+      opacity: 0;
+    }
+    .year-counter {
+      font-size: 390px;
+      line-height: 390px;
+      font-weight: 600;
+      letter-spacing: -18px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      --sx: 1.24;
+      transform: scaleX(var(--sx));
+      user-select: none;
+      will-change: transform;
+      background-color: #703030;
+      background-image: var(--stripes);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    main, .sala-head, .sala-foot { position: relative; z-index: 1; }
+
+    /* Halo oscuro para leer sobre el año de fondo */
+    .sala-kicker, .sala-years, .essay-movement, .essay-years, .essay-title,
+    .essay-body, .obra-meta, .sala-foot-kicker, .sala-foot-name, .back-link {
+      text-shadow: 0 0 3px var(--ground), 0 0 12px var(--ground), 0 0 28px var(--ground);
+    }
+
+    /* Cabecera de la sala */
+    .sala-head {
+      min-height: 100vh;
+      padding: 150px var(--margin) 120px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 90px;
+    }
+    .sala-kicker {
+      display: flex;
+      gap: 14px;
+      font-size: 14px;
+      line-height: 18px;
+      color: var(--muted);
+    }
+    .sala-kicker b { font-weight: 300; color: var(--ink); }
+    .sala-title {
+      margin-top: 18px;
+      font-size: clamp(72px, 13.5vw, 220px);
+      line-height: 0.92;
+      font-weight: 600;
+      letter-spacing: -0.045em;
+      background-color: #703030;
+      background-image: var(--stripes);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      clip-path: inset(100% 0 0 0);
+      animation: titleReveal 900ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      overflow-wrap: anywhere;
+    }
+    .sala-years {
+      margin-top: 22px;
+      font-size: clamp(28px, 4vw, 56px);
+      line-height: 1;
+      font-weight: 100;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+    @keyframes titleReveal {
+      from { clip-path: inset(100% 0 0 0); }
+      to { clip-path: inset(-10% 0 -10% 0); }
+    }
+
+    /* Bloques de texto (como los capítulos de la portada) */
+    .essay-section { width: 100%; padding: 0 var(--margin); }
+    .essay-rule { width: 100%; height: 1px; background-color: var(--rule-essay); margin-bottom: 30px; }
+    .essay-grid { display: flex; align-items: flex-start; gap: 30px; }
+    .essay-label { flex: 0 0 16.6%; max-width: 231px; min-width: 180px; }
+    .essay-movement { font-size: 14px; line-height: 18px; color: var(--ink); }
+    .essay-years { font-size: 14px; line-height: 18px; color: var(--muted); margin-top: 2px; }
+    .essay-reading { flex: 1; max-width: 470px; }
+    .essay-title {
+      font-size: 24px;
+      line-height: 28px;
+      font-weight: 400;
+      letter-spacing: -0.5px;
+      color: var(--ink);
+      margin-bottom: 22px;
+    }
+    .essay-body {
+      max-width: 440px;
+      font-size: 18px;
+      line-height: 22.5px;
+      letter-spacing: -0.3px;
+      color: var(--ink);
+    }
+    .essay-body p + p { margin-top: 24px; }
+
+    .reveal { opacity: 0; transform: translateY(14px); transition: opacity 600ms ease, transform 700ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .reveal.is-visible { opacity: 1; transform: none; }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 24px;
+      padding: 12px 20px;
+      background-color: var(--pill-bg);
+      border: 1px solid var(--muted);
+      border-radius: 30px;
+      font-family: inherit;
+      font-size: 14px;
+      line-height: 18px;
+      font-weight: 300;
+      letter-spacing: 0.1px;
+      color: var(--muted);
+      text-decoration: none;
+      cursor: pointer;
+      transition: color 180ms ease, border-color 180ms ease, transform 120ms ease;
+    }
+    .pill-btn:hover, .pill-btn:focus-visible { color: var(--ink); border-color: var(--ink); outline: none; }
+    .pill-btn:active { transform: translateY(1px); }
+
+    /* Índice de obras de la sala */
+    .sala-index { list-style: none; margin-top: 34px; max-width: 470px; counter-reset: obra; }
+    .sala-index li { border-top: 1px solid rgba(119, 119, 119, 0.25); }
+    .sala-index a {
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      gap: 12px;
+      padding: 10px 0;
+      font-size: 14px;
+      line-height: 18px;
+      text-decoration: none;
+      color: var(--muted);
+      transition: color 150ms ease;
+    }
+    .sala-index a:hover, .sala-index a:focus-visible { color: var(--ink); outline: none; }
+    .sala-index .idx-year { font-variant-numeric: tabular-nums; color: var(--ink); }
+    .sala-index .idx-title { color: var(--ink); }
+
+    /* Cada obra */
+    .obra-pause { height: 300px; }
+    .obra-ficha { padding-bottom: 60px; }
+    .obra-meta { font-size: 14px; line-height: 19px; color: var(--muted); margin-top: 18px; }
+    .obra-flag {
+      display: inline-block;
+      margin-left: 10px;
+      padding: 1px 8px;
+      border: 1px solid rgba(153, 153, 153, 0.6);
+      border-radius: 20px;
+      font-size: 12px;
+      line-height: 16px;
+      color: var(--muted);
+      vertical-align: 2px;
+    }
+
+    .canvas-panel {
+      position: relative;
+      width: 100%;
+      height: 790px;
+      max-height: 100vh;
+      min-height: 560px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background-color: #2a0b0b;
+      transition: background-color 700ms ease;
+    }
+    .progress-track { position: absolute; top: 3px; left: 30px; right: 30px; height: 2px; pointer-events: none; z-index: 4; }
+    .progress-bar {
+      width: 100%;
+      height: 100%;
+      background-color: var(--rule-canvas);
+      transform-origin: left center;
+      transform: scaleX(0);
+      will-change: transform;
+    }
+    .painting-stage {
+      width: 100%;
+      height: 100%;
+      padding: 30px 10% 96px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .painting-img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      transform: scale(1.04);
+      transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1), filter 250ms ease;
+    }
+    .canvas-panel.is-settled .painting-img { transform: scale(1); }
+    .painting-stage:hover .painting-img { filter: brightness(1.04); }
+
+    .canvas-controls {
+      position: absolute;
+      bottom: 38px;
+      right: 30px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      z-index: 5;
+    }
+    .caption { display: flex; align-items: baseline; gap: 12px; font-size: 14px; line-height: 18px; }
+    .canvas-panel .caption-title { color: var(--ink); transition: color 400ms ease; }
+    .canvas-panel .caption-meta { color: #bdbdbd; transition: color 400ms ease; }
+    .canvas-panel.light-ground .caption-title { color: #1c1c1c; }
+    .canvas-panel.light-ground .caption-meta { color: #555555; }
+
+    .ctrl-disc {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background-color: var(--btn-bg);
+      color: var(--btn-ink);
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 120ms ease;
+      padding: 0;
+      flex-shrink: 0;
+    }
+    .ctrl-disc:hover, .ctrl-disc:focus-visible { background-color: var(--btn-hover); outline: none; }
+    .ctrl-disc svg { width: 16px; height: 16px; }
+
+    .protected-frame { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; width: min(70%, 520px); aspect-ratio: 4/5; max-height: 100%; padding: 32px; border: 1px solid currentColor; opacity: .85; }
+    .protected-label { font-size: 13px; letter-spacing: .02em; }
+    .protected-note { font-size: 15px; max-width: 30ch; }
+
+    /* Pie: salas vecinas */
+    .sala-foot { padding: 300px var(--margin) 140px; }
+    .sala-foot-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: 1px solid var(--rule-essay);
+    }
+    .sala-foot-link {
+      display: block;
+      padding: 30px 0 40px;
+      text-decoration: none;
+      transition: opacity 150ms ease;
+    }
+    .sala-foot-link.next { text-align: right; border-left: 1px solid var(--rule-essay); padding-left: 30px; }
+    .sala-foot-link.prev { padding-right: 30px; }
+    .sala-foot-kicker { font-size: 14px; line-height: 18px; color: var(--muted); }
+    .sala-foot-name {
+      margin-top: 14px;
+      font-size: clamp(32px, 5vw, 72px);
+      line-height: 1;
+      font-weight: 600;
+      letter-spacing: -0.04em;
+      color: var(--muted);
+      transition: color 200ms ease;
+    }
+    .sala-foot-link:hover .sala-foot-name, .sala-foot-link:focus-visible .sala-foot-name { color: var(--ink); }
+    .sala-foot-link:focus-visible { outline: none; }
+    .back-link {
+      display: inline-block;
+      margin-top: 80px;
+      font-size: 14px;
+      line-height: 18px;
+      color: var(--muted);
+      text-underline-offset: 3px;
+    }
+    .back-link:hover, .back-link:focus-visible { color: var(--ink); }
+
+    /* Ficha ampliada */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(20, 3, 3, 0.94);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 30px;
+    }
+    .modal-backdrop.is-open { display: flex; }
+    .modal-content {
+      max-width: 1040px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .modal-close {
+      position: fixed;
+      top: 28px;
+      right: 30px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--btn-bg);
+      color: var(--btn-ink);
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 105;
+    }
+    .modal-img-wrap { width: 100%; display: flex; align-items: center; justify-content: center; }
+    .modal-img-wrap img { max-width: 100%; max-height: 75vh; object-fit: contain; display: block; }
+    .modal-kicker { font-size: 14px; line-height: 18px; color: var(--muted); margin-bottom: 10px; }
+    .modal-title { font-size: 24px; line-height: 28px; font-weight: 400; letter-spacing: -0.5px; margin-bottom: 6px; }
+    .modal-meta { font-size: 14px; line-height: 18px; color: var(--muted); margin-bottom: 24px; }
+    .modal-text { font-size: 16px; line-height: 22px; }
+    .modal-place { font-size: 14px; line-height: 19px; color: var(--muted); margin-top: 18px; }
+
+    @media (max-width: 1100px) {
+      .year-counter { font-size: 320px; line-height: 320px; }
+    }
+    @media (max-width: 860px) {
+      .modal-content { grid-template-columns: 1fr; gap: 24px; }
+    }
+    @media (max-width: 700px) {
+      :root { --margin: 20px; }
+      .nav { top: 20px; right: 20px; gap: 18px; }
+      .nav a { font-size: 12px; line-height: 16px; }
+      .nav-home { top: 20px; left: 20px; font-size: 12px; }
+      .year-counter { font-size: 185px; line-height: 185px; letter-spacing: -8px; --sx: 1.18; }
+      .sala-head { padding: 110px var(--margin) 80px; gap: 60px; }
+      .essay-grid { flex-direction: column; gap: 16px; }
+      .essay-label { flex: none; max-width: none; }
+      .essay-title { font-size: 21px; line-height: 25px; margin-bottom: 16px; }
+      .essay-body { font-size: 16px; line-height: 20px; }
+      .obra-pause { height: 140px; }
+      .canvas-panel { height: 460px; min-height: 0; }
+      .painting-stage { padding: 16px 8% 56px; }
+      .canvas-controls { bottom: 16px; right: 14px; gap: 10px; }
+      .caption { font-size: 11px; line-height: 14px; gap: 8px; }
+      .ctrl-disc { width: 26px; height: 26px; }
+      .ctrl-disc svg { width: 13px; height: 13px; }
+      .sala-foot { padding: 160px var(--margin) 100px; }
+      .sala-foot-grid { grid-template-columns: 1fr; }
+      .sala-foot-link.next { text-align: left; border-left: none; padding-left: 0; border-top: 1px solid var(--rule-essay); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sala-title { clip-path: none; animation: none; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .painting-img { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="year-backdrop" aria-hidden="true">
+    <div class="year-counter" id="year-counter">{anioInicio}</div>
+  </div>
+
+  <a class="nav-home" href="/">1863</a>
+  <nav class="nav" aria-label="Navegación principal">
+    <a href="/" class="active">Recorrido</a>
+    <a href="/#antecedentes">Explorar</a>
+    <a href="/#epilogo">Colección</a>
+  </nav>
+
+  <header class="sala-head" data-start-year={anioInicio}>
+    <div>
+      <div class="sala-kicker"><span>Sala <b>{numero}</b> de {total}</span><span>{lista.length} {lista.length === 1 ? 'obra' : 'obras'}</span></div>
+      <h1 class="sala-title">{sala.nombre}</h1>
+      <div class="sala-years">{sala.anios}</div>
+    </div>
+
+    <section class="essay-section" style="padding: 0;">
+      <div class="essay-rule"></div>
+      <div class="essay-grid">
+        <div class="essay-label">
+          <div class="essay-movement">{sala.nombre}</div>
+          <div class="essay-years">{sala.anios}</div>
+        </div>
+        <div class="essay-reading">
+          <h2 class="essay-title">{sala.titulo}</h2>
+          <div class="essay-body">
+            {sala.texto.map((p) => <p>{p}</p>)}
+          </div>
+          <ol class="sala-index" aria-label="Obras de la sala">
+            {lista.map((o) => (
+              <li><a href={`#${o.slug}`}><span class="idx-year">{o.anio}</span><span><span class="idx-title">{o.titulo}</span> · {o.autor}</span></a></li>
+            ))}
+          </ol>
+          <a class="pill-btn" href={`/#${sala.ancla}`}>Volver a este capítulo del recorrido</a>
+        </div>
+      </div>
+    </section>
+  </header>
+
+  <main>
+    {lista.map((o, n) => (
+      <>
+        <div class="obra-pause" aria-hidden="true"></div>
+        <section class="essay-section obra-ficha reveal" id={o.slug} data-year={o.year}>
+          <div class="essay-rule"></div>
+          <div class="essay-grid">
+            <div class="essay-label">
+              <div class="essay-movement">{o.autor}</div>
+              <div class="essay-years">{o.anio}</div>
+            </div>
+            <div class="essay-reading">
+              <h2 class="essay-title">{o.titulo}{o.destacada && <span class="obra-flag">Destacada</span>}</h2>
+              <div class="essay-body"><p>{o.porque}.</p></div>
+              <p class="obra-meta">{o.ubicacion}</p>
+            </div>
+          </div>
+        </section>
+
+        <article
+          class="canvas-panel"
+          data-index={n}
+          data-year={o.anio}
+          data-movement={sala.nombre}
+          data-title={o.titulo}
+          data-meta={`${o.autor}, ${o.anio}`}
+          data-note={`${o.porque}.`}
+          data-place={o.ubicacion}
+        >
+          <div class="progress-track"><div class="progress-bar"></div></div>
+          <div class="painting-stage" role="button" tabindex="0" aria-label={`Ampliar ${o.titulo}, de ${o.autor}`}>
+            {o.conImagen ? (
+              <img class="painting-img" src={o.src} alt={`${o.titulo}, de ${o.autor}`} loading={n < 2 ? 'eager' : 'lazy'} decoding="async">
+            ) : (
+              <div class="protected-frame">
+                <span class="protected-label">Obra protegida por derechos de autor</span>
+                <span class="protected-note">Pasará a dominio público en {o.libreDesde}.</span>
+              </div>
+            )}
+          </div>
+          <div class="canvas-controls">
+            <div class="caption">
+              <span class="caption-title">{o.titulo}</span>
+              <span class="caption-meta">{o.autor}, {o.anio}</span>
+            </div>
+            <button class="ctrl-disc btn-expand" type="button" aria-label="Ver la obra ampliada">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+            </button>
+          </div>
+        </article>
+      </>
+    ))}
+  </main>
+
+  <footer class="sala-foot">
+    <nav class="sala-foot-grid" aria-label="Otras salas">
+      {anterior ? (
+        <a class="sala-foot-link prev" href={`/sala/${anterior.slug}`}>
+          <div class="sala-foot-kicker">← Sala anterior · {anterior.anios}</div>
+          <div class="sala-foot-name">{anterior.nombre}</div>
+        </a>
+      ) : (
+        <a class="sala-foot-link prev" href="/">
+          <div class="sala-foot-kicker">← Inicio</div>
+          <div class="sala-foot-name">El recorrido</div>
+        </a>
+      )}
+      {siguiente ? (
+        <a class="sala-foot-link next" href={`/sala/${siguiente.slug}`}>
+          <div class="sala-foot-kicker">Sala siguiente · {siguiente.anios} →</div>
+          <div class="sala-foot-name">{siguiente.nombre}</div>
+        </a>
+      ) : (
+        <a class="sala-foot-link next" href="/#epilogo">
+          <div class="sala-foot-kicker">Fin del recorrido →</div>
+          <div class="sala-foot-name">Volver a 1917</div>
+        </a>
+      )}
+    </nav>
+    <a class="back-link" href="/">Volver al recorrido</a>
+  </footer>
+
+  <div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <button class="modal-close" type="button" id="modal-close" aria-label="Cerrar">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+    </button>
+    <div class="modal-content">
+      <div class="modal-img-wrap"><img id="modal-img" src="" alt=""></div>
+      <div class="modal-info">
+        <div class="modal-kicker" id="modal-kicker"></div>
+        <h3 class="modal-title" id="modal-title"></h3>
+        <div class="modal-meta" id="modal-meta"></div>
+        <p class="modal-text" id="modal-text"></p>
+        <p class="modal-place" id="modal-place"></p>
+      </div>
+    </div>
+  </div>
+
+  <script is:inline>
+    (function () {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const canvases = Array.from(document.querySelectorAll('.canvas-panel'));
+      const fichas = Array.from(document.querySelectorAll('.obra-ficha'));
+      const head = document.querySelector('.sala-head');
+
+      // 1. Fondo de cada obra: su color medio, apagado (como los fondos de la portada)
+      function tintPanel(panel, img) {
+        try {
+          const c = document.createElement('canvas');
+          c.width = c.height = 24;
+          const ctx = c.getContext('2d', { willReadFrequently: true });
+          ctx.drawImage(img, 0, 0, 24, 24);
+          const d = ctx.getImageData(0, 0, 24, 24).data;
+          let r = 0, g = 0, b = 0, n = 0;
+          for (let i = 0; i < d.length; i += 4) { r += d[i]; g += d[i + 1]; b += d[i + 2]; n++; }
+          r /= n; g /= n; b /= n;
+          const grey = (r + g + b) / 3;
+          const mix = function (v) { return Math.round(v * 0.55 + grey * 0.45); };
+          r = mix(r); g = mix(g); b = mix(b);
+          panel.style.backgroundColor = 'rgb(' + r + ',' + g + ',' + b + ')';
+          const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+          panel.classList.toggle('light-ground', lum > 150);
+        } catch (e) { /* sin color: se queda el fondo granate */ }
+      }
+      canvases.forEach(function (panel) {
+        const img = panel.querySelector('.painting-img');
+        if (!img) return;
+        if (img.complete && img.naturalWidth) tintPanel(panel, img);
+        else img.addEventListener('load', function () { tintPanel(panel, img); }, { once: true });
+      });
+
+      // 2. Barras de progreso y aparición de obras y fichas
+      function updateProgress() {
+        const vh = window.innerHeight || 800;
+        canvases.forEach(function (panel) {
+          const bar = panel.querySelector('.progress-bar');
+          const rect = panel.getBoundingClientRect();
+          const p = Math.max(0, Math.min(1, (vh - rect.top) / (vh + rect.height)));
+          bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+        });
+      }
+      if (!reducedMotion && 'IntersectionObserver' in window) {
+        const io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (!e.isIntersecting) return;
+            e.target.classList.add(e.target.classList.contains('canvas-panel') ? 'is-settled' : 'is-visible');
+            io.unobserve(e.target);
+          });
+        }, { threshold: 0.2 });
+        canvases.concat(fichas).forEach(function (el) { io.observe(el); });
+      } else {
+        canvases.forEach(function (c) { c.classList.add('is-settled'); });
+        fichas.forEach(function (f) { f.classList.add('is-visible'); });
+      }
+
+      // 3. Año de fondo: avanza de una obra a la siguiente con el scroll
+      const counter = document.getElementById('year-counter');
+      const backdrop = counter.parentElement;
+      const startYear = parseInt(head.dataset.startYear, 10);
+      const YEAR_ALPHA = 0.6;
+      let stops = [];
+      let headFade = 1;
+
+      function measure() {
+        const vh = window.innerHeight || 800;
+        const y0 = window.scrollY;
+        headFade = Math.max(1, head.offsetHeight * 0.55);
+        stops = fichas.map(function (f) {
+          return { y: f.getBoundingClientRect().top + y0 - vh * 0.6, year: parseInt(f.dataset.year, 10) };
+        });
+        update();
+      }
+      function ease(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+
+      let shown = startYear;
+      function update() {
+        const y = window.scrollY;
+        let year = startYear;
+        let prevY = 0;
+        let prevYear = startYear;
+        for (let i = 0; i < stops.length; i++) {
+          const s = stops[i];
+          if (y < s.y) {
+            const t = Math.max(0, Math.min(1, (y - prevY) / Math.max(1, s.y - prevY)));
+            year = reducedMotion ? prevYear : Math.round(prevYear + (s.year - prevYear) * ease(t));
+            break;
+          }
+          year = s.year;
+          prevY = s.y;
+          prevYear = s.year;
+        }
+        if (year !== shown) { counter.textContent = String(year); shown = year; }
+        const reveal = Math.max(0, Math.min(1, y / headFade));
+        backdrop.style.opacity = (YEAR_ALPHA * reveal).toFixed(3);
+        if (!reducedMotion) updateProgress();
+      }
+
+      let pending = false;
+      window.addEventListener('scroll', function () {
+        if (pending) return;
+        pending = true;
+        requestAnimationFrame(function () { update(); pending = false; });
+      }, { passive: true });
+      window.addEventListener('resize', measure, { passive: true });
+      window.addEventListener('load', measure);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+      measure();
+      if (reducedMotion) canvases.forEach(function (p) { p.querySelector('.progress-bar').style.transform = 'scaleX(1)'; });
+
+      // 4. Ficha ampliada
+      const modal = document.getElementById('modal');
+      const modalClose = document.getElementById('modal-close');
+      const modalImg = document.getElementById('modal-img');
+      let lastFocus = null;
+
+      function openModal(panel) {
+        const img = panel.querySelector('.painting-img');
+        modalImg.hidden = !img;
+        if (img) { modalImg.src = img.src; modalImg.alt = img.alt; }
+        document.getElementById('modal-kicker').textContent = panel.dataset.year + ' · ' + panel.dataset.movement;
+        document.getElementById('modal-title').textContent = panel.dataset.title;
+        document.getElementById('modal-meta').textContent = panel.dataset.meta;
+        document.getElementById('modal-text').textContent = panel.dataset.note;
+        document.getElementById('modal-place').textContent = panel.dataset.place;
+        lastFocus = document.activeElement;
+        modal.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+        modalClose.focus();
+      }
+      function closeModal() {
+        modal.classList.remove('is-open');
+        document.body.style.overflow = '';
+        if (lastFocus) lastFocus.focus();
+      }
+
+      canvases.forEach(function (panel) {
+        const stage = panel.querySelector('.painting-stage');
+        stage.addEventListener('click', function () { openModal(panel); });
+        stage.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(panel); }
+        });
+        panel.querySelector('.btn-expand').addEventListener('click', function () { openModal(panel); });
+      });
+      modalClose.addEventListener('click', closeModal);
+      modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && modal.classList.contains('is-open')) closeModal();
+      });
+    })();
+  </script>
+</body>
+</html>

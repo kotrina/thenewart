@@ -2,66 +2,148 @@
   {
     "id": "01",
     "slug": "antecedentes",
-    "nombre": "Antecedentes"
+    "nombre": "Antecedentes",
+    "anios": "1814–1840",
+    "titulo": "Dos maneras de pintar",
+    "texto": [
+      "Dos maneras de pintar se disputan París. Ingres defiende la línea, el dibujo perfecto y la calma de los clásicos. Delacroix responde con color, movimiento y pasión. La Academia elegirá a Ingres. Esto anticipa los cambios que vendrán después y la guerra entre dos tendencias pictóricas."
+    ],
+    "ancla": "antecedentes"
   },
   {
     "id": "02",
     "slug": "academicismo",
-    "nombre": "Academicismo"
+    "nombre": "Academicismo",
+    "anios": "1840–1863",
+    "titulo": "El arte tiene dueño",
+    "texto": [
+      "La Academia de París celebra su Salón anual y su jurado dirige el arte: decide qué se expone, qué se vende y quién existe como pintor. Triunfan los mitos, la historia y un acabado liso, sin rastro del pincel. En 1863 la Venus de Cabanel, ejemplo de la moda «academicista», triunfa en el Salón. Su importancia es tal que Napoleón III la compra."
+    ],
+    "ancla": "academicismo"
   },
   {
     "id": "03",
     "slug": "realismo-y-barbizon",
-    "nombre": "Realismo y Barbizon"
+    "nombre": "Realismo y Barbizon",
+    "anios": "1849–1870",
+    "titulo": "Pintar lo que se ve",
+    "texto": [
+      "Courbet se niega a pintar ángeles, dice que nunca ha visto uno. Pinta un entierro en su pueblo, con vecinos anónimos, en un lienzo de casi siete metros, el tamaño reservado a grandes cuadros sobre mitología, religión o grandes hechos históricos. Cuando la Exposición Universal de 1855 le rechaza obras, abre su propia exposición personal al lado (Pabellón del Realismo). Este es uno de los primeros signos de rebeldía contra el academicismo."
+    ],
+    "ancla": "realismo"
   },
   {
     "id": "04",
     "slug": "manet",
-    "nombre": "Manet"
+    "nombre": "Manet",
+    "anios": "1863–1874",
+    "titulo": "El Salón de los Rechazados",
+    "texto": [
+      "El Salón rechaza tantas obras que el emperador permite exponerlas aparte: nace el Salón de los Rechazados. Allí cuelga el Almuerzo sobre la hierba de Manet, el cuadro más polémico de ese salón por mostrar a una mujer desnuda junto a dos jóvenes vestidos y por el tratamiento del color y la composición.",
+      "Dos años después, Manet expone en el Salón Olympia, que mira de frente al espectador. Es una mujer de su época, no una diosa griega o romana."
+    ],
+    "ancla": "manet"
   },
   {
     "id": "05",
     "slug": "impresionismo",
-    "nombre": "Impresionismo"
+    "nombre": "Impresionismo",
+    "anios": "1872–1886",
+    "titulo": "Pintar la luz",
+    "texto": [
+      "Un grupo de pintores expone por su cuenta en el antiguo estudio del fotógrafo Nadar. Un crítico se burla de un cuadro de Monet y los llama «impresionistas». El nombre trasciende y nace de manera «oficial» uno de los movimientos más importantes de la historia del arte. Pintan al aire libre, con pintura en tubo: ya no importa el objeto a pintar, sino la luz y el instante en que es pintado."
+    ],
+    "ancla": "impresionismo"
   },
   {
     "id": "06",
     "slug": "postimpresionismo",
-    "nombre": "Postimpresionismo"
+    "nombre": "Postimpresionismo",
+    "anios": "1886–1905",
+    "titulo": "Lo que viene después",
+    "texto": [
+      "Tras la última exposición impresionista, cada artista toma su camino. Seurat ordena el color en puntos. Van Gogh pinta con pinceladas gruesas, cargadas de pintura y en remolino, y con colores intensos, para mostrar lo que siente y no solo lo que ve. Gauguin pinta con colores planos y simbólicos. Y Cézanne pinta una y otra vez la montaña Sainte-Victoire y la descompone en formas geométricas, planos y volúmenes. Esa manera de construir el cuadro abrirá el camino al cubismo y a buena parte del arte del siglo XX."
+    ],
+    "ancla": "postimpresionismo"
   },
   {
     "id": "07",
     "slug": "simbolismo-y-nabis",
-    "nombre": "Simbolismo y nabis"
+    "nombre": "Simbolismo y nabis",
+    "anios": "1888–1900",
+    "titulo": "Pintar lo que se siente",
+    "texto": [
+      "Sérusier pinta un pequeño paisaje siguiendo a Gauguin: si ves un árbol azul, píntalo del azul más puro. Sus amigos lo llaman El talismán y fundan los nabis, «los profetas». La pintura ya no copia lo que se ve, sino lo que se siente.",
+      "Cinco años después, Munch pinta El grito."
+    ],
+    "ancla": "simbolismo"
   },
   {
     "id": "08",
     "slug": "fauvismo",
-    "nombre": "Fauvismo"
+    "nombre": "Fauvismo",
+    "anios": "1905–1908",
+    "titulo": "El color se suelta",
+    "texto": [
+      "Salón de Otoño. Matisse, Derain y sus amigos cuelgan rostros verdes y mares rojos. Un crítico los llama fauves, «fieras». El color se ha liberado: ya no tiene que parecerse a nada."
+    ],
+    "ancla": "fauvismo"
   },
   {
     "id": "09",
     "slug": "expresionismo",
-    "nombre": "Expresionismo"
+    "nombre": "Expresionismo",
+    "anios": "1905–1914",
+    "titulo": "La modernidad duele",
+    "texto": [
+      "Ese mismo año, en Dresde, cuatro estudiantes de arquitectura fundan Die Brücke, «el puente». Kirchner pinta la ciudad con formas afiladas y colores ácidos. En 1911, en Múnich, Kandinsky y Franz Marc crean Der Blaue Reiter. Pintan lo que la vida moderna les hace sentir."
+    ],
+    "ancla": "expresionismo"
   },
   {
     "id": "10",
     "slug": "cubismo",
-    "nombre": "Cubismo"
+    "nombre": "Cubismo",
+    "anios": "1907–1914",
+    "titulo": "Romper la ventana",
+    "texto": [
+      "Picasso enseña a unos pocos amigos un lienzo enorme que escandaliza incluso a ellos. Con Braque rompe la perspectiva que había durado cinco siglos: el objeto se ve desde varios puntos a la vez. Un crítico habla de «cubos».",
+      "En 1912 un trozo de hule entra en el cuadro: nace el collage."
+    ],
+    "ancla": "cubismo"
   },
   {
     "id": "11",
     "slug": "futurismo",
-    "nombre": "Futurismo"
+    "nombre": "Futurismo",
+    "anios": "1909–1916",
+    "titulo": "Velocidad y máquina",
+    "texto": [
+      "El poeta Marinetti publica en Le Figaro el Manifiesto futurista: un automóvil de carreras es más bello que la Victoria de Samotracia. Boccioni y Balla pintan la velocidad, la máquina y la ciudad que se levanta."
+    ],
+    "ancla": "futurismo"
   },
   {
     "id": "12",
     "slug": "abstraccion",
-    "nombre": "Abstracción"
+    "nombre": "Abstracción",
+    "anios": "1910–1915",
+    "titulo": "Y entonces no hubo objeto",
+    "texto": [
+      "Kandinsky lleva años buscando una pintura sin objetos, como la música. Mondrian reduce un árbol a líneas.",
+      "Y en Petrogrado, Malevich cuelga un cuadrado negro en la esquina alta de la sala, donde las casas rusas colocan los iconos. La figura ha desaparecido. La pintura ha llegado a cero."
+    ],
+    "ancla": "abstraccion"
   },
   {
     "id": "13",
     "slug": "epilogo-dada",
-    "nombre": "Epílogo: dadá"
+    "nombre": "Epílogo: dadá",
+    "anios": "1916–1924",
+    "titulo": "¿Y qué es arte?",
+    "texto": [
+      "Duchamp envía a una exposición en Nueva York un urinario firmado «R. Mutt» y lo titula La fuente. Ya no se pregunta cómo pintar, sino qué es arte. Pero esa es otra historia."
+    ],
+    "ancla": "dada"
   }
 ]
