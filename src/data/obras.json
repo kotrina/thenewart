@@ -9,7 +9,9 @@
     "porque": "La línea clásica que la Academia defenderá todo el siglo",
     "ubicacion": "Louvre, París",
     "dominioPublico": true,
-    "imagen": null
+    "imagen": null,
+    "descripcion": "Una mujer desnuda, tendida de espaldas sobre un diván, gira la cabeza hacia el espectador. La rodean telas de seda, un abanico de plumas de pavo real y una pipa de opio. Ingres alargó la espalda y el brazo más allá de lo real para conseguir una curva más elegante; los críticos de la época dijeron que la modelo tenía vértebras de más.",
+    "papel": "Encarna el ideal que la Academia defenderá durante todo el siglo: la línea limpia, el dibujo perfecto y el acabado liso. Pero ya contiene una libertad inesperada: Ingres deforma el cuerpo en favor de la belleza de la forma. Esa idea, que el cuadro no tiene por qué copiar la realidad, es la que los pintores modernos llevarán mucho más lejos."
   },
   {
     "slug": "la-libertad-guiando-al-pueblo-delacroix",
@@ -21,7 +23,9 @@
     "porque": "El color y el drama romántico frente a la línea",
     "ubicacion": "Louvre, París",
     "dominioPublico": true,
-    "imagen": null
+    "imagen": null,
+    "descripcion": "Conmemora la revolución de julio de 1830 en París. Una mujer con gorro frigio y la bandera tricolor, la Libertad, avanza sobre una barricada y los cuerpos de los caídos. La siguen un obrero con sable, un burgués con chistera y un niño armado con dos pistolas. Al fondo, entre el humo, asoman las torres de Notre-Dame.",
+    "papel": "Es la respuesta de Delacroix a Ingres: color, movimiento y pasión frente a la línea y la calma. Además mezcla una alegoría con un hecho de actualidad y con gente corriente. Su manera de usar el color, con tonos que vibran unos junto a otros, la estudiarán después los impresionistas y Seurat."
   },
   {
     "slug": "los-romanos-de-la-decadencia-couture",
@@ -33,7 +37,9 @@
     "porque": "Pintura de historia modelo; Couture fue maestro de Manet",
     "ubicacion": "Musée d'Orsay, París",
     "dominioPublico": true,
-    "imagen": null
+    "imagen": null,
+    "descripcion": "Un lienzo de casi ocho metros de ancho muestra una orgía romana en un gran salón con columnas. Los asistentes, agotados por el exceso, beben y se tumban, mientras las estatuas de los antepasados, héroes de la República, los contemplan con severidad.",
+    "papel": "Es el modelo de pintura de historia que premiaba la Academia: tema antiguo, lección moral y formato gigantesco. Triunfó en el Salón de 1847. Su autor, Thomas Couture, fue durante seis años el maestro de Manet, que aprendió con él el oficio que luego usaría contra ese mismo modelo."
   },
   {
     "slug": "el-nacimiento-de-venus-cabanel",
@@ -45,7 +51,9 @@
     "porque": "Triunfo del Salón de 1863, comprado por Napoleón III",
     "ubicacion": "Musée d'Orsay, París",
     "dominioPublico": true,
-    "imagen": null
+    "imagen": null,
+    "descripcion": "Venus, recién nacida del mar, flota tendida sobre las olas con los ojos entornados. Sobre ella, un grupo de amorcillos toca caracolas. La piel es lisa como la porcelana y no se ve ni una pincelada: todo está pulido hasta desaparecer la huella del pintor.",
+    "papel": "Es el triunfo académico del año que da nombre a esta historia: Napoleón III la compró en el Salón de 1863, el mismo año en que se abrió el Salón de los Rechazados. La Olympia de Manet será, en buena parte, su respuesta: el mismo desnudo tendido, pero sin la excusa de la mitología."
   },
   {
     "slug": "el-nacimiento-de-venus-bouguereau",
@@ -57,7 +65,9 @@
     "porque": "El acabado pulido llevado al extremo",
     "ubicacion": "Musée d'Orsay, París",
     "dominioPublico": true,
-    "imagen": null
+    "imagen": null,
+    "descripcion": "Venus llega a la orilla de pie sobre una concha, rodeada de tritones, nereidas y amorcillos que forman un remolino a su alrededor. La composición se inspira en Rafael y en Botticelli. Cada figura está dibujada y modelada con un acabado impecable.",
+    "papel": "Muestra el academicismo en su punto más pulido, en 1879, cuando los impresionistas ya llevaban cinco años exponiendo por su cuenta. Bouguereau fue uno de los pintores más prestigiosos y mejor pagados de su tiempo, y su nombre acabó siendo sinónimo del arte oficial contra el que se rebelaron los modernos."
   },
   {
     "slug": "pollice-verso-gerome",
@@ -69,7 +79,9 @@
     "porque": "Historia antigua con precisión casi fotográfica",
     "ubicacion": "Phoenix Art Museum",
     "dominioPublico": true,
-    "imagen": null
+    "imagen": null,
+    "descripcion": "En el Coliseo, un gladiador vencedor pisa el cuello del vencido y mira hacia las gradas. Desde allí, las vestales y el público extienden el pulgar hacia abajo para pedir su muerte. El título, en latín, significa «con el pulgar vuelto».",
+    "papel": "Gérôme reconstruye la Antigüedad con una precisión casi fotográfica, como si fuera una escena de cine. Es la pintura de historia convertida en espectáculo: el tipo de obra que el gran público adoraba y que realistas e impresionistas veían como puro teatro. Su imagen del pulgar hacia abajo se impuso en la cultura popular."
   },
   {
     "slug": "el-testamento-de-isabel-la-catolica-rosales",
@@ -81,7 +93,9 @@
     "porque": "La pintura de historia española, con pincelada más suelta",
     "ubicacion": "Museo del Prado, Madrid",
     "dominioPublico": true,
-    "imagen": null
+    "imagen": null,
+    "descripcion": "La reina Isabel, enferma en su lecho de Medina del Campo en 1504, dicta su testamento ante el escribano y la corte. La escena es sobria y contenida, con una gama de colores apagados y una luz que concentra la atención en la reina.",
+    "papel": "Ganó la primera medalla en la Exposición Nacional de 1864. Es pintura de historia académica, pero su pincelada amplia, heredera de Velázquez, la aleja del acabado liso de Cabanel. Muestra que, dentro del propio sistema, en España también se buscaban caminos más libres."
   },
   {
     "slug": "dona-juana-la-loca-pradilla",
@@ -93,7 +107,9 @@
     "porque": "El gran formato académico premiado en la Exposición Nacional",
     "ubicacion": "Museo del Prado, Madrid",
     "dominioPublico": true,
-    "imagen": null
+    "imagen": null,
+    "descripcion": "La reina Juana vela el féretro de su esposo, Felipe el Hermoso, en un páramo castellano durante el traslado del cadáver hacia Granada. El viento agita el humo de la hoguera y las ropas del cortejo, que espera agotado. Ella permanece de pie, inmóvil, con la mirada fija en el ataúd.",
+    "papel": "Obtuvo la medalla de honor en la Exposición Nacional de 1878. Es el gran formato académico español en su apogeo: drama histórico, precisión y escala monumental. Representa justo la pintura que el relato de las vanguardias va a dejar atrás."
   },
   {
     "slug": "fusilamiento-de-torrijos-y-sus-companeros-en-las-playas-de-malaga-gisbert",
@@ -105,7 +121,9 @@
     "porque": "Pintura de historia con carga política liberal",
     "ubicacion": "Museo del Prado, Madrid",
     "dominioPublico": true,
-    "imagen": null
+    "imagen": null,
+    "descripcion": "El general José María Torrijos y sus compañeros, liberales que se habían levantado contra el absolutismo de Fernando VII, esperan en fila su fusilamiento en una playa de Málaga en 1831. Algunos tienen los ojos vendados; a sus pies yacen los cuerpos de los primeros ejecutados.",
+    "papel": "Lo encargó el gobierno liberal de Sagasta para el Museo del Prado, como homenaje a quienes murieron por la libertad. Prueba que la pintura de historia seguía viva en España a finales de siglo y servía a causas políticas, mientras en París el debate ya giraba en torno a la luz y la forma."
   },
   {
     "slug": "un-entierro-en-ornans-courbet",
@@ -117,7 +135,9 @@
     "porque": "Gente corriente a escala de pintura de historia",
     "ubicacion": "Musée d'Orsay, París",
     "dominioPublico": true,
-    "imagen": null
+    "imagen": null,
+    "descripcion": "Unas cincuenta figuras a tamaño natural se reúnen alrededor de una fosa en el cementerio de Ornans, el pueblo natal de Courbet: el cura, los monaguillos, el sepulturero, los hombres y las mujeres de luto. Muchos son vecinos y familiares del pintor que posaron para él. No hay héroes, ni ángeles, ni milagros.",
+    "papel": "Es la declaración del realismo. Courbet da a gente corriente el tamaño reservado a la pintura de historia, y en el Salón de 1850–51 escandalizó por vulgar y por feo. Abre la grieta por la que pasarán después Manet y los impresionistas: cualquier tema del presente merece un gran cuadro."
   },
   {
     "slug": "los-picapedreros-courbet",
@@ -129,7 +149,9 @@
     "porque": "El trabajo sin idealizar; hoy solo se conoce por fotografías",
     "ubicacion": "Destruida en 1945 (Dresde)",
     "dominioPublico": true,
-    "imagen": null
+    "imagen": null,
+    "descripcion": "Dos hombres parten piedras junto a un camino. Un viejo, de rodillas, levanta el martillo; un muchacho carga un cesto de piedras. Visten ropas rotas y no se les ve la cara: no son retratos, son el trabajo mismo. El cuadro se perdió en 1945, durante la Segunda Guerra Mundial, y hoy solo se conoce por fotografías.",
+    "papel": "Es uno de los primeros cuadros que muestran el trabajo duro sin idealizarlo ni convertirlo en anécdota. Se expuso junto al Entierro en el Salón de 1850–51 y se leyó como una denuncia social. Con él, la pintura empieza a mirar a quienes nunca habían sido protagonistas."
   },
   {
     "slug": "el-taller-del-pintor-courbet",
@@ -141,7 +163,9 @@
     "porque": "Pieza central del Pabellón del Realismo",
     "ubicacion": "Musée d'Orsay, París",
     "dominioPublico": true,
-    "imagen": null
+    "imagen": null,
+    "descripcion": "Courbet se retrata en su estudio pintando un paisaje, con una modelo desnuda y un niño que lo miran. A la derecha están sus amigos y defensores, entre ellos el poeta Baudelaire; a la izquierda, personajes que representan la sociedad de su tiempo. El subtítulo lo llama «alegoría real» de siete años de su vida artística.",
+    "papel": "El jurado de la Exposición Universal de 1855 lo rechazó, y Courbet lo convirtió en la pieza central de su Pabellón del Realismo, la exposición que montó por su cuenta. Es un manifiesto: el artista en el centro del mundo, decidiendo por sí mismo qué pintar y dónde exponerlo."
   },
   {
     "slug": "las-espigadoras-millet",
@@ -153,7 +177,9 @@
     "porque": "Dignidad monumental del trabajo campesino",
     "ubicacion": "Musée d'Orsay, París",
     "dominioPublico": true,
-    "imagen": null
+    "imagen": null,
+    "descripcion": "Tres campesinas, dobladas sobre la tierra, recogen las espigas que han quedado en el campo después de la cosecha. Al fondo, lejos, se ven los grandes montones de grano y los trabajadores de la granja. Las figuras son macizas y tranquilas, como estatuas.",
+    "papel": "Millet da a las campesinas más pobres la monumentalidad de las figuras clásicas. En el Salón de 1857 parte de la crítica lo vio como una amenaza social. Abrió el camino para pintar el trabajo con dignidad, y Van Gogh copió y admiró a Millet durante toda su vida."
   },
   {
     "slug": "el-angelus-millet",
@@ -165,7 +191,9 @@
     "porque": "Campesinos con un aura casi religiosa",
     "ubicacion": "Musée d'Orsay, París",
     "dominioPublico": true,
-    "imagen": null
+    "imagen": null,
+    "descripcion": "Al atardecer, una pareja de campesinos interrumpe la recogida de patatas para rezar el Ángelus al oír la campana de la iglesia que se ve a lo lejos. Están de pie, con la cabeza inclinada, recortados contra el cielo.",
+    "papel": "Se convirtió en una de las imágenes más famosas y reproducidas del siglo XIX. Muestra cómo el realismo dio a la vida campesina un aura casi sagrada, sin recurrir a la mitología ni a la historia. Fue una de las obras que más marcaron a Van Gogh."
   },
   {
     "slug": "el-vagon-de-tercera-clase-daumier",
@@ -177,7 +205,9 @@
     "porque": "La ciudad moderna y la pobreza",
     "ubicacion": "Metropolitan Museum, Nueva York",
     "dominioPublico": true,
-    "imagen": null
+    "imagen": null,
+    "descripcion": "Varios pasajeros pobres viajan sentados en un vagón de tren de tercera clase: una abuela con una cesta, una madre que amamanta a su bebé y un niño que dormita. Detrás se apiñan más viajeros. La pincelada es suelta y el cuadro parece casi inacabado.",
+    "papel": "Daumier, famoso por sus caricaturas en la prensa, lleva a la pintura la ciudad moderna: el tren, la multitud y la pobreza. Su factura abocetada, sin pulir, anticipa la libertad de pincelada que reivindicarán los impresionistas."
   },
   {
     "slug": "recuerdo-de-mortefontaine-corot",
@@ -189,7 +219,9 @@
     "porque": "Paisaje del natural: puente hacia el impresionismo",
     "ubicacion": "Louvre, París",
     "dominioPublico": true,
-    "imagen": null
+    "imagen": null,
+    "descripcion": "Un paisaje junto a un lago, envuelto en una luz plateada y brumosa. A la derecha se alza un gran árbol; a la izquierda, una mujer y dos niñas recogen ramas de otro árbol. Corot lo pintó en el taller, a partir del recuerdo de un lugar real.",
+    "papel": "Corot pintaba al aire libre desde joven y enseñó a toda una generación a mirar la luz y los tonos. Pissarro y Morisot aprendieron con él, y los impresionistas lo admiraban. Es el puente entre el paisaje clásico y el paisaje impresionista. Napoleón III lo compró en el Salón de 1864."
   },
   {
     "slug": "almuerzo-sobre-la-hierba-manet",
@@ -201,7 +233,9 @@
     "porque": "El escándalo del Salón de los Rechazados",
     "ubicacion": "Musée d'Orsay, París",
     "dominioPublico": true,
-    "imagen": null
+    "imagen": null,
+    "descripcion": "En un bosque, dos jóvenes vestidos a la moda conversan sentados en la hierba junto a una mujer desnuda que mira directamente al espectador. A su lado hay ropa tirada y un cesto de fruta; al fondo, otra mujer se baña en un arroyo. La composición procede de un grabado renacentista basado en Rafael.",
+    "papel": "Fue el gran escándalo del Salón de los Rechazados de 1863. Manet toma una composición clásica y la traslada al presente, con luz plana y contrastes bruscos, sin la excusa de la mitología. Es el punto de partida simbólico de la pintura moderna y de esta historia."
   },
   {
     "slug": "olympia-manet",
@@ -213,7 +247,9 @@
     "porque": "Respuesta directa a las Venus académicas; expuesta en 1865",
     "ubicacion": "Musée d'Orsay, París",
     "dominioPublico": true,
-    "imagen": null
+    "imagen": null,
+    "descripcion": "Una mujer desnuda, recostada en una cama, mira de frente al espectador sin ningún pudor. Lleva una cinta negra al cuello, una flor en el pelo y una sola zapatilla. Una criada negra le trae un ramo de flores, regalo de un cliente, y a sus pies un gato negro arquea el lomo. La modelo fue Victorine Meurent.",
+    "papel": "Remite a la Venus de Urbino de Tiziano, pero sin coartada mitológica: es una cortesana del París de su tiempo. Expuesta en el Salón de 1865, provocó tal escándalo que hubo que protegerla del público. Sus figuras planas y muy contrastadas rompen con el modelado académico."
   },
   {
     "slug": "un-bar-del-folies-bergere-manet",
@@ -225,7 +261,9 @@
     "porque": "Vida moderna y un espacio pictórico ambiguo",
     "ubicacion": "Courtauld Gallery, Londres",
     "dominioPublico": true,
-    "imagen": null
+    "imagen": null,
+    "descripcion": "Una camarera, detrás de la barra llena de botellas y de fruta, mira al frente con expresión ausente. El espejo que tiene a su espalda refleja la sala abarrotada del café-concierto y a un hombre que habla con ella. Pero el reflejo no encaja con lo que vemos delante.",
+    "papel": "Es la última gran obra de Manet, presentada en el Salón de 1882, un año antes de su muerte. Retrata la vida moderna con toda su soledad. El reflejo imposible del espejo anticipa la libertad con la que las vanguardias tratarán el espacio del cuadro."
   },
   {
     "slug": "impresion-sol-naciente-monet",
@@ -237,7 +275,9 @@
     "porque": "Dio nombre al movimiento en la exposición de 1874",
     "ubicacion": "Musée Marmottan Monet, París",
     "dominioPublico": true,
-    "imagen": null
+    "imagen": null,
+    "descripcion": "El puerto de Le Havre al amanecer, entre la niebla. Las grúas, los mástiles y las barcas apenas se sugieren con unas pocas pinceladas. Un sol naranja y su reflejo en el agua son las únicas notas de color intenso.",
+    "papel": "Monet lo presentó en la primera exposición independiente del grupo, en 1874. El crítico Louis Leroy usó su título para burlarse de todos ellos y llamarlos «impresionistas». Es el cuadro que dio nombre al movimiento."
   },
   {
     "slug": "la-catedral-de-ruan-serie-monet",
@@ -249,7 +289,9 @@
     "porque": "El tema es la luz, no la catedral",
     "ubicacion": "Varias sedes; cinco en el Musée d'Orsay",
     "dominioPublico": true,
-    "imagen": null
+    "imagen": null,
+    "descripcion": "Monet pintó más de treinta vistas de la fachada de la catedral de Ruán desde un mismo punto, a distintas horas del día y con distinto tiempo. En cada lienzo la piedra se disuelve en capas espesas de color: azul por la mañana, dorada al mediodía, rosada al atardecer.",
+    "papel": "El tema ya no es la catedral, sino la luz que cambia sobre ella. La serie lleva la idea impresionista hasta el límite: el objeto importa cada vez menos. Por ese camino, las series de Monet apuntan ya hacia la abstracción."
   },
   {
     "slug": "baile-en-el-moulin-de-la-galette-renoir",
@@ -261,7 +303,9 @@
     "porque": "Ocio moderno y luz filtrada entre los árboles",
     "ubicacion": "Musée d'Orsay, París",
     "dominioPublico": true,
-    "imagen": null
+    "imagen": null,
+    "descripcion": "Una tarde de domingo en un baile al aire libre de Montmartre: parejas que bailan, jóvenes que charlan en las mesas y la luz que se filtra entre los árboles y salpica de manchas claras la ropa y las caras. Muchos de los personajes son amigos de Renoir.",
+    "papel": "Renoir pinta el ocio de la ciudad moderna con alegría, luz y una pincelada vibrante. Se presentó en la tercera exposición impresionista, en 1877. Es la vida corriente de los parisinos convertida en tema de un gran cuadro."
   },
   {
     "slug": "la-clase-de-danza-degas",
@@ -273,7 +317,9 @@
     "porque": "Encuadres tomados de la fotografía y la estampa japonesa",
     "ubicacion": "Musée d'Orsay, París",
     "dominioPublico": true,
-    "imagen": null
+    "imagen": null,
+    "descripcion": "Un grupo de bailarinas descansa y espera en una sala de ensayo de la Ópera de París, mientras el viejo maestro Jules Perrot, apoyado en un bastón, dirige la clase. Unas se rascan la espalda, otras se ajustan el vestido o se abanican.",
+    "papel": "Degas compone con encuadres descentrados y vistas en picado, tomados de la fotografía y de la estampa japonesa. Muestra que la modernidad no estaba solo en el tema, sino también en la forma de mirar y de cortar la escena."
   },
   {
     "slug": "la-cuna-morisot",
@@ -285,7 +331,9 @@
     "porque": "La mirada femenina dentro del grupo",
     "ubicacion": "Musée d'Orsay, París",
     "dominioPublico": true,
-    "imagen": null
+    "imagen": null,
+    "descripcion": "Una joven madre, Edma, hermana de la pintora, vela a su hija dormida en una cuna cubierta por un velo de tul blanco. La madre apoya la cabeza en la mano y mira a la niña a través de la tela transparente.",
+    "papel": "Se expuso en la primera exposición impresionista de 1874, donde Berthe Morisot fue la única mujer. Aporta al grupo una mirada a la vida íntima y doméstica, desde dentro. Recuerda que esta historia también tuvo pintoras, aunque el relato oficial las dejara a menudo al margen."
   },
   {
     "slug": "calle-de-paris-dia-lluvioso-caillebotte",
@@ -297,7 +345,9 @@
     "porque": "El nuevo París de Haussmann",
     "ubicacion": "Art Institute of Chicago",
     "dominioPublico": true,
-    "imagen": null
+    "imagen": null,
+    "descripcion": "Un cruce de calles del nuevo París del barón Haussmann bajo la lluvia. Transeúntes con paraguas cruzan los adoquines mojados, entre edificios de piedra recién construidos. En primer plano, una pareja elegante camina hacia el espectador.",
+    "papel": "Caillebotte, pintor y mecenas del grupo, retrata la ciudad moderna con una perspectiva amplia y encuadres casi fotográficos, con figuras cortadas por el borde. Se presentó en la tercera exposición impresionista, en 1877."
   },
   {
     "slug": "boulevard-montmartre-manana-de-invierno-pissarro",
@@ -309,7 +359,9 @@
     "porque": "Serie urbana pintada desde una ventana",
     "ubicacion": "Metropolitan Museum, Nueva York",
     "dominioPublico": true,
-    "imagen": null
+    "imagen": null,
+    "descripcion": "Una vista desde lo alto del bulevar Montmartre: la avenida se pierde en el horizonte, llena de carruajes y peatones, bajo la luz gris de una mañana de invierno. Los árboles están desnudos y la calle brilla húmeda.",
+    "papel": "Pissarro pintó desde la ventana de un hotel catorce vistas de este bulevar a distintas horas y estaciones: el método de las series de Monet aplicado a la gran ciudad. Fue el único pintor que participó en las ocho exposiciones impresionistas, y aquí sigue fiel a esa mirada cuando otros ya han tomado caminos nuevos."
   },
   {
     "slug": "aun-dicen-que-el-pescado-es-caro-sorolla",
@@ -321,7 +373,9 @@
     "porque": "Contrapunto español: realismo social con luz mediterránea",
     "ubicacion": "Museo del Prado, Madrid",
     "dominioPublico": true,
-    "imagen": null
+    "imagen": null,
+    "descripcion": "En la bodega de una barca, dos pescadores atienden a un compañero joven herido, tendido con el torso desnudo. Uno le sostiene y el otro le cura con un paño. Al fondo se ve el pescado de la captura. El título es irónico: recuerda lo que cuesta de verdad ese pescado.",
+    "papel": "Ganó la primera medalla en la Exposición Nacional de 1895 y lo compró el Estado. Sorolla une el realismo social con una luz y una pincelada suelta cercanas al impresionismo. Es la cara española de esta historia."
   },
   {
     "slug": "tarde-de-domingo-en-la-isla-de-la-grande-jatte-seurat",
@@ -333,7 +387,9 @@
     "porque": "Puntillismo: el color con método científico",
     "ubicacion": "Art Institute of Chicago",
     "dominioPublico": true,
-    "imagen": null
+    "imagen": null,
+    "descripcion": "Los parisinos descansan una tarde de domingo a orillas del Sena, en la isla de la Grande Jatte: paseantes, una dama con sombrilla que lleva un mono, remeros, niños y perros. Todo está pintado con pequeños puntos de color puro, uno junto a otro. Seurat tardó dos años en terminarlo.",
+    "papel": "Se presentó en la última exposición impresionista, en 1886, y señala el final del grupo. Frente a la espontaneidad de Monet, Seurat aplica el color con método científico, el puntillismo, y construye figuras rígidas e inmóviles. Abre uno de los caminos del postimpresionismo."
   },
   {
     "slug": "la-montana-sainte-victoire-cezanne",
@@ -345,7 +401,9 @@
     "porque": "La naturaleza reducida a planos: antesala del cubismo",
     "ubicacion": "Princeton University Art Museum (colección Pearlman)",
     "dominioPublico": true,
-    "imagen": null
+    "imagen": null,
+    "descripcion": "La montaña Sainte-Victoire, cerca de Aix-en-Provence, domina un paisaje hecho de bloques de color: verdes, ocres y azules que forman planos. El cielo y la tierra se tratan con la misma pincelada, de modo que todo el cuadro parece construido.",
+    "papel": "Cézanne pintó esta montaña decenas de veces en sus últimos años. Al levantar el paisaje con planos de color, convierte la naturaleza en estructura. Es el camino directo al cubismo y a buena parte del arte del siglo XX."
   },
   {
     "slug": "los-jugadores-de-cartas-cezanne",
@@ -357,7 +415,9 @@
     "porque": "Volumen y estructura frente a la impresión",
     "ubicacion": "Musée d'Orsay (una de cinco versiones)",
     "dominioPublico": true,
-    "imagen": null
+    "imagen": null,
+    "descripcion": "Dos campesinos sentados frente a frente juegan a las cartas, concentrados y quietos, con una botella entre ellos sobre la mesa. Es una de las cinco versiones que Cézanne pintó de este tema.",
+    "papel": "Cézanne trata a las figuras como volúmenes sólidos, casi como si fueran una naturaleza muerta. Frente a la luz fugaz de los impresionistas, busca lo permanente: la estructura, el peso y el equilibrio."
   },
   {
     "slug": "las-grandes-banistas-cezanne",
@@ -369,7 +429,9 @@
     "porque": "Referencia directa para Les Demoiselles d'Avignon",
     "ubicacion": "Philadelphia Museum of Art",
     "dominioPublico": true,
-    "imagen": null
+    "imagen": null,
+    "descripcion": "Un grupo de mujeres desnudas descansa junto a un río, bajo unos árboles que se inclinan hasta formar una bóveda. Las figuras son geométricas, casi esculpidas, y se integran en el paisaje. El lienzo mide más de dos metros de alto.",
+    "papel": "Es una de las últimas obras de Cézanne. Retoma el tema clásico del desnudo en el paisaje, pero lo reduce a formas y planos. Las bañistas de Cézanne fueron una referencia directa para Picasso cuando pintó Les Demoiselles d'Avignon."
   },
   {
     "slug": "la-noche-estrellada-gogh",
@@ -381,7 +443,9 @@
     "porque": "La pincelada como emoción",
     "ubicacion": "MoMA, Nueva York",
     "dominioPublico": true,
-    "imagen": null
+    "imagen": null,
+    "descripcion": "Un cielo nocturno en remolino, con estrellas rodeadas de halos y una luna creciente, se extiende sobre un pueblo dormido. En primer plano, un ciprés oscuro se eleva como una llama. Van Gogh lo pintó en el sanatorio de Saint-Rémy, mezclando lo que veía desde su ventana con lo que imaginaba.",
+    "papel": "La pincelada gruesa y arremolinada expresa lo que el pintor siente, no solo lo que ve. Con Van Gogh, el color y el trazo se convierten en emoción. Es el camino que seguirán el fauvismo y el expresionismo."
   },
   {
     "slug": "los-girasoles-gogh",
@@ -393,7 +457,9 @@
     "porque": "Color puro y expresivo",
     "ubicacion": "National Gallery, Londres (una de varias versiones)",
     "dominioPublico": true,
-    "imagen": null
+    "imagen": null,
+    "descripcion": "Un jarrón con quince girasoles, desde flores abiertas hasta otras ya marchitas, pintado casi solo con amarillos sobre un fondo también amarillo. Van Gogh pintó la serie en Arlés para decorar la habitación de Gauguin, que iba a llegar a vivir con él.",
+    "papel": "Pintar casi con un solo color demuestra una confianza total en el color como protagonista. El tema es humilde, pero la intensidad es enorme. Anticipa la libertad con la que los fauves usarán el color pocos años después."
   },
   {
     "slug": "la-vision-despues-del-sermon-gauguin",
@@ -405,7 +471,9 @@
     "porque": "Color plano y simbólico: ruptura con lo visible",
     "ubicacion": "National Galleries of Scotland, Edimburgo",
     "dominioPublico": true,
-    "imagen": null
+    "imagen": null,
+    "descripcion": "Unas campesinas bretonas con cofias blancas, después del sermón del domingo, ven aparecer la lucha de Jacob con el ángel. La visión ocurre sobre un campo de un rojo intenso, separada de ellas por el tronco de un árbol en diagonal.",
+    "papel": "Gauguin pinta a la vez lo real y lo imaginado, con colores planos y contornos marcados. El suelo rojo no copia nada: es un color simbólico. Rompe con lo visible y lleva directamente a los nabis y al simbolismo."
   },
   {
     "slug": "de-donde-venimos-que-somos-adonde-vamos-gauguin",
@@ -417,7 +485,9 @@
     "porque": "El testamento primitivista de Gauguin",
     "ubicacion": "Museum of Fine Arts, Boston",
     "dominioPublico": true,
-    "imagen": null
+    "imagen": null,
+    "descripcion": "Un gran friso de casi cuatro metros con figuras tahitianas que, leídas de derecha a izquierda, recorren la vida: del nacimiento a la vejez y la muerte. En el centro, una figura coge un fruto; a la izquierda, un ídolo azul observa la escena.",
+    "papel": "Gauguin lo pintó en Tahití como su testamento, en un momento de crisis personal. Lleva su búsqueda de lo primitivo y lo simbólico a una gran meditación sobre la existencia. Esa mirada hacia lo «primitivo» la heredarán Matisse y Picasso."
   },
   {
     "slug": "en-el-moulin-rouge-toulouse-lautrec",
@@ -429,7 +499,9 @@
     "porque": "La noche parisina, entre pintura y cartel",
     "ubicacion": "Art Institute of Chicago",
     "dominioPublico": true,
-    "imagen": null
+    "imagen": null,
+    "descripcion": "Un grupo de clientes conversa alrededor de una mesa en el cabaret del Moulin Rouge. En primer plano, a la derecha, una mujer con la cara iluminada de verde por la luz artificial queda cortada por el borde del cuadro. Al fondo pasa el propio Toulouse-Lautrec.",
+    "papel": "Lautrec retrata la noche de París con colores ácidos y encuadres audaces tomados de la estampa japonesa. Une pintura y cartel: su línea y sus colores planos influirán en el diseño gráfico moderno."
   },
   {
     "slug": "el-talisman-serusier",
@@ -441,7 +513,9 @@
     "porque": "Pintado siguiendo a Gauguin; origen de los nabis",
     "ubicacion": "Musée d'Orsay, París",
     "dominioPublico": true,
-    "imagen": null
+    "imagen": null,
+    "descripcion": "Un pequeño paisaje del bosque de Pont-Aven, en Bretaña, pintado sobre la tapa de una caja de puros con manchas de colores puros: amarillo, azul, rojo y verde. Apenas se reconocen los árboles, el río y un molino.",
+    "papel": "Sérusier lo pintó siguiendo los consejos de Gauguin: si ves un árbol azul, píntalo del azul más puro. De vuelta en París se lo enseñó a sus amigos, entre ellos Bonnard, Denis y Vuillard, que lo llamaron El talismán y fundaron los nabis. Es casi un cuadro abstracto veinte años antes de la abstracción."
   },
   {
     "slug": "el-grito-munch",
@@ -453,7 +527,9 @@
     "porque": "La angustia interior: puente al expresionismo",
     "ubicacion": "Nasjonalmuseet, Oslo",
     "dominioPublico": true,
-    "imagen": null
+    "imagen": null,
+    "descripcion": "Una figura con la cara como una calavera se tapa los oídos sobre un puente al atardecer. El cielo rojo y el fiordo se curvan a su alrededor en ondas, mientras dos figuras se alejan por el puente.",
+    "papel": "Munch contó que, paseando, sintió un grito infinito que atravesaba la naturaleza. El paisaje se deforma por la angustia interior. Es el puente entre el simbolismo y el expresionismo: pintar lo que se siente, no lo que se ve."
   },
   {
     "slug": "el-beso-klimt",
@@ -465,7 +541,9 @@
     "porque": "Ornamento y oro de la Secesión vienesa",
     "ubicacion": "Belvedere, Viena",
     "dominioPublico": true,
-    "imagen": null
+    "imagen": null,
+    "descripcion": "Una pareja abrazada sobre un prado de flores, envuelta en un gran manto dorado. Los motivos de la ropa de él son rectángulos negros y blancos; los de ella, círculos y flores de colores. Klimt usó pan de oro, como en los mosaicos y los iconos.",
+    "papel": "Es la cumbre del periodo dorado de Klimt y de la Secesión vienesa. El ornamento se impone a la ilusión de profundidad y el cuadro se vuelve superficie decorativa. Es otra vía, desde el simbolismo, para alejar la pintura de la imitación."
   },
   {
     "slug": "mujer-con-sombrero-matisse",
@@ -478,7 +556,9 @@
     "ubicacion": "SFMOMA, San Francisco",
     "dominioPublico": false,
     "imagen": null,
-    "mostrarImagen": true
+    "mostrarImagen": true,
+    "descripcion": "Retrato de Amélie, la esposa de Matisse, con un enorme sombrero cargado de adornos. La cara tiene sombras verdes y moradas, y el fondo es una mezcla de manchas de colores sin relación con ningún lugar real.",
+    "papel": "Fue el escándalo del Salón de Otoño de 1905, donde el crítico Louis Vauxcelles llamó «fieras», fauves, a Matisse y sus amigos. El color se independiza por completo de la realidad. Lo compraron Leo y Gertrude Stein, coleccionistas clave de la vanguardia."
   },
   {
     "slug": "la-alegria-de-vivir-matisse",
@@ -491,7 +571,9 @@
     "ubicacion": "Barnes Foundation, Filadelfia",
     "dominioPublico": false,
     "imagen": null,
-    "mostrarImagen": true
+    "mostrarImagen": true,
+    "descripcion": "Un paisaje idílico en el que figuras desnudas bailan en corro, se abrazan, tocan música y descansan bajo árboles de colores imposibles. Los contornos son líneas curvas y sinuosas, y los colores, planos e intensos.",
+    "papel": "Se presentó en el Salón de los Independientes de 1906 y fue la gran obra programática del fauvismo. Picasso la vio como un desafío, y pocos meses después empezó Les Demoiselles d'Avignon, en parte como respuesta."
   },
   {
     "slug": "charing-cross-bridge-derain",
@@ -504,7 +586,9 @@
     "ubicacion": "National Gallery of Art, Washington",
     "dominioPublico": false,
     "imagen": null,
-    "mostrarImagen": true
+    "mostrarImagen": true,
+    "descripcion": "El puente de Charing Cross sobre el Támesis, en Londres, con un cielo verde y amarillo y el agua hecha de pinceladas azules, rojas y naranjas, como un mosaico. Nada tiene el color que tendría en la realidad.",
+    "papel": "El marchante Ambroise Vollard envió a Derain a Londres para pintar los mismos motivos que Monet había pintado unos años antes. Derain los pinta con colores fauves: la comparación muestra el salto de la impresión a la expresión."
   },
   {
     "slug": "calle-dresde-kirchner",
@@ -516,7 +600,9 @@
     "porque": "Manifiesto visual de Die Brücke",
     "ubicacion": "MoMA, Nueva York",
     "dominioPublico": true,
-    "imagen": null
+    "imagen": null,
+    "descripcion": "Mujeres elegantes y transeúntes llenan una calle de Dresde. Sus rostros parecen máscaras y los colores son ácidos: rosas, naranjas y verdes. En una esquina, una niña pequeña queda aislada entre la multitud.",
+    "papel": "Kirchner fue uno de los fundadores del grupo Die Brücke, «El Puente», en 1905. La ciudad aparece agobiante y la gente, sola en medio de la multitud. Es la modernidad vista como malestar: el expresionismo alemán."
   },
   {
     "slug": "los-grandes-caballos-azules-marc",
@@ -528,7 +614,9 @@
     "porque": "El color simbólico de Der Blaue Reiter",
     "ubicacion": "Walker Art Center, Minneapolis",
     "dominioPublico": true,
-    "imagen": null
+    "imagen": null,
+    "descripcion": "Tres caballos azules, de formas redondeadas, ocupan casi todo el cuadro, delante de unas colinas rojas y amarillas. Sus cuerpos se curvan y se entrelazan como si fueran uno solo.",
+    "papel": "Franz Marc fundó con Kandinsky el grupo Der Blaue Reiter, «El Jinete Azul», en Múnich en 1911. Daba a cada color un sentido: el azul era lo espiritual. El color ya no describe, simboliza, y el camino hacia la abstracción queda abierto."
   },
   {
     "slug": "les-demoiselles-d-avignon-picasso",
@@ -541,7 +629,9 @@
     "ubicacion": "MoMA, Nueva York",
     "dominioPublico": false,
     "imagen": null,
-    "mostrarImagen": true
+    "mostrarImagen": true,
+    "descripcion": "Cinco mujeres desnudas en un burdel de la calle Avinyó de Barcelona miran al espectador. Sus cuerpos son angulosos y están fragmentados en planos; las caras de dos de ellas parecen máscaras. Picasso se inspiró en la escultura ibérica y en las máscaras africanas.",
+    "papel": "Picasso rompe a la vez la perspectiva y la figura. Ni siquiera sus amigos lo entendieron, y el cuadro no se expuso en público hasta 1916. Es la puerta del cubismo y, para muchos, el comienzo del arte del siglo XX."
   },
   {
     "slug": "casas-en-l-estaque-braque",
@@ -554,7 +644,9 @@
     "ubicacion": "Kunstmuseum Bern",
     "dominioPublico": false,
     "imagen": null,
-    "mostrarImagen": true
+    "mostrarImagen": true,
+    "descripcion": "Unas casas de L'Estaque, cerca de Marsella, reducidas a cubos ocres entre árboles verdes. No hay cielo ni perspectiva tradicional: los volúmenes se apilan hacia arriba como un bloque.",
+    "papel": "El jurado del Salón de Otoño de 1908 lo rechazó. Al hablar de estas obras se habló de «pequeños cubos», y el crítico Louis Vauxcelles escribió que Braque lo reducía todo a cubos: de ahí nació el nombre de cubismo. Es Cézanne llevado un paso más allá."
   },
   {
     "slug": "retrato-de-ambroise-vollard-picasso",
@@ -567,7 +659,9 @@
     "ubicacion": "Museo Pushkin, Moscú",
     "dominioPublico": false,
     "imagen": null,
-    "mostrarImagen": true
+    "mostrarImagen": true,
+    "descripcion": "Retrato del marchante Ambroise Vollard. La figura se descompone en facetas grises y ocres, y solo se reconocen la cabeza calva, la frente ancha y los ojos cerrados.",
+    "papel": "Es cubismo analítico: el objeto se mira desde varios puntos de vista a la vez y se fragmenta en planos. Vollard había sido el marchante de Cézanne; retratarlo así une al pintor que abrió el camino con quienes lo recorrieron."
   },
   {
     "slug": "naturaleza-muerta-con-silla-de-rejilla-picasso",
@@ -580,7 +674,9 @@
     "ubicacion": "Musée Picasso, París",
     "dominioPublico": false,
     "imagen": null,
-    "mostrarImagen": true
+    "mostrarImagen": true,
+    "descripcion": "Un pequeño óvalo con objetos de café, un vaso, un limón, un cuchillo y un periódico con las letras «JOU», pintados en facetas. Sobre el lienzo, Picasso pegó un hule estampado con la imagen de una rejilla de silla, y lo rodeó con una cuerda a modo de marco.",
+    "papel": "Se considera el primer collage. Un material real, ajeno a la pintura, entra en el cuadro. La pintura ya no solo representa la realidad: la incorpora. Es uno de los gestos que abren el camino al arte del siglo XX."
   },
   {
     "slug": "retrato-de-pablo-picasso-gris",
@@ -592,7 +688,9 @@
     "porque": "Homenaje de Gris y un cubismo más ordenado",
     "ubicacion": "Art Institute of Chicago",
     "dominioPublico": true,
-    "imagen": null
+    "imagen": null,
+    "descripcion": "Picasso aparece con la paleta en la mano, construido con planos y con una red de líneas diagonales, en tonos fríos de azul, gris y marrón.",
+    "papel": "Juan Gris lo presentó en el Salón de los Independientes de 1912 como homenaje a su compatriota y amigo. Representa un cubismo más ordenado y casi matemático que el de Picasso y Braque."
   },
   {
     "slug": "la-ciudad-se-levanta-boccioni",
@@ -604,7 +702,9 @@
     "porque": "La energía de la ciudad industrial",
     "ubicacion": "MoMA, Nueva York",
     "dominioPublico": true,
-    "imagen": null
+    "imagen": null,
+    "descripcion": "Un enorme caballo rojo arrastra a unos obreros en una calle en obras, entre andamios y edificios de una periferia industrial. Todo es un torbellino de pinceladas, luz y movimiento.",
+    "papel": "Boccioni fue uno de los firmantes del Manifiesto de los pintores futuristas de 1910. Celebra la energía, el trabajo y la ciudad que crece. Es la gran obra inaugural del futurismo."
   },
   {
     "slug": "dinamismo-de-un-perro-con-correa-balla",
@@ -617,7 +717,9 @@
     "ubicacion": "Buffalo AKG Art Museum",
     "dominioPublico": false,
     "imagen": null,
-    "mostrarImagen": true
+    "mostrarImagen": true,
+    "descripcion": "Una mujer pasea a un perro salchicha. Los pies de ella, la correa y las patas del perro se repiten en muchas posiciones a la vez, como en una fotografía de larga exposición.",
+    "papel": "Balla descompone el movimiento en el lienzo, influido por la cronofotografía. Es el futurismo en su forma más directa: no se pinta el objeto, sino su velocidad."
   },
   {
     "slug": "el-arbol-gris-mondrian",
@@ -629,7 +731,9 @@
     "porque": "Se ve el paso de la figura a la abstracción",
     "ubicacion": "Kunstmuseum Den Haag",
     "dominioPublico": true,
-    "imagen": null
+    "imagen": null,
+    "descripcion": "Un árbol reducido a líneas curvas, grises y negras, que se ramifican por todo el lienzo. Todavía se reconoce el tronco y las ramas, pero el árbol empieza a convertirse en una estructura de líneas.",
+    "papel": "Mondrian pintó una serie de árboles que se van abstrayendo poco a poco. En este se ve el paso de la figura a la abstracción que le llevará, años después, a sus retículas de líneas negras y colores primarios."
   },
   {
     "slug": "impresion-iii-concierto-kandinsky",
@@ -641,7 +745,9 @@
     "porque": "La música como modelo para pintar sin objeto",
     "ubicacion": "Lenbachhaus, Múnich",
     "dominioPublico": true,
-    "imagen": null
+    "imagen": null,
+    "descripcion": "Una gran mancha amarilla ocupa casi todo el lienzo. A su lado, una forma negra sugiere un piano de cola, y abajo se adivinan las figuras del público. Casi nada más se reconoce.",
+    "papel": "Kandinsky lo pintó en 1911, después de asistir en Múnich a un concierto del compositor Arnold Schönberg. Usa la música como modelo: igual que la música no imita nada, la pintura tampoco necesita representar objetos."
   },
   {
     "slug": "composicion-vii-kandinsky",
@@ -653,7 +759,9 @@
     "porque": "Cumbre de su abstracción lírica",
     "ubicacion": "Galería Tretiakov, Moscú",
     "dominioPublico": true,
-    "imagen": null
+    "imagen": null,
+    "descripcion": "Un torbellino de colores, líneas y formas sin ningún objeto reconocible, en un lienzo de dos por tres metros. Las formas parecen chocar y flotar a la vez.",
+    "papel": "Kandinsky la consideraba su obra más compleja y preparó más de treinta estudios antes de pintarla. Es la cumbre de su abstracción: la pintura ya no representa nada, solo expresa."
   },
   {
     "slug": "cuadrado-negro-malevich",
@@ -665,7 +773,9 @@
     "porque": "El punto cero de la pintura",
     "ubicacion": "Galería Tretiakov, Moscú",
     "dominioPublico": true,
-    "imagen": null
+    "imagen": null,
+    "descripcion": "Un cuadrado negro sobre un fondo blanco. Nada más.",
+    "papel": "Malevich lo presentó en la exposición «0,10» de Petrogrado en 1915, colgado en la esquina alta de la sala, el lugar que ocupaban los iconos en las casas rusas. Lo llamó el punto cero de la pintura. Es el final del camino que empezó en 1863: la pintura ya no imita nada."
   },
   {
     "slug": "composicion-suprematista-blanco-sobre-blanco-malevich",
@@ -677,7 +787,9 @@
     "porque": "El cierre lógico del relato",
     "ubicacion": "MoMA, Nueva York",
     "dominioPublico": true,
-    "imagen": null
+    "imagen": null,
+    "descripcion": "Un cuadrado blanco, ligeramente inclinado, sobre un fondo de otro blanco. La diferencia entre ambos es mínima.",
+    "papel": "Malevich lleva el suprematismo hasta el límite: casi no queda nada que ver. Es el cierre lógico del relato: de imitar la realidad a una pintura que solo habla de sí misma."
   },
   {
     "slug": "desnudo-bajando-una-escalera-n-o-2-duchamp",
@@ -690,7 +802,9 @@
     "ubicacion": "Philadelphia Museum of Art",
     "dominioPublico": false,
     "imagen": null,
-    "mostrarImagen": true
+    "mostrarImagen": true,
+    "descripcion": "Una figura mecánica, descompuesta en planos ocres y marrones, baja una escalera en una sucesión de posiciones superpuestas, como en una secuencia fotográfica.",
+    "papel": "Los propios cubistas le pidieron a Duchamp que lo retirara del Salón de los Independientes de 1912. Al año siguiente fue el gran escándalo del Armory Show de Nueva York. Une el cubismo con el movimiento, y poco después Duchamp abandonaría la pintura."
   },
   {
     "slug": "la-fuente-duchamp",
@@ -703,6 +817,8 @@
     "ubicacion": "Original perdido; réplicas posteriores",
     "dominioPublico": false,
     "imagen": null,
-    "mostrarImagen": true
+    "mostrarImagen": true,
+    "descripcion": "Un urinario de porcelana colocado boca arriba y firmado «R. Mutt 1917». El original se perdió; se conoce por la fotografía que hizo Alfred Stieglitz ese mismo año.",
+    "papel": "Duchamp lo envió a la exposición de la Sociedad de Artistas Independientes de Nueva York, que no llegó a exponerlo. Con este objeto ya hecho, un ready-made, la pregunta deja de ser cómo pintar y pasa a ser qué es arte. Es el epílogo de esta historia."
   }
 ]

@@ -1376,6 +1376,7 @@
         <h3 class="modal-title" id="modal-title"></h3>
         <div class="modal-meta" id="modal-meta"></div>
         <p class="modal-text" id="modal-text"></p>
+        <a class="pill-btn" id="modal-link" href="#">Ver la ficha completa</a>
       </div>
     </div>
   </div>
@@ -1593,6 +1594,7 @@
       const modalTitle = document.getElementById('modal-title');
       const modalMeta = document.getElementById('modal-meta');
       const modalText = document.getElementById('modal-text');
+      const modalLink = document.getElementById('modal-link');
 
       function openModalForPanel(panel) {
         const img = panel.querySelector('.painting-img');
@@ -1602,6 +1604,9 @@
         modalTitle.textContent = panel.dataset.title;
         modalMeta.textContent = panel.dataset.meta;
         modalText.textContent = panel.dataset.note;
+        const slug = img ? img.getAttribute('src').replace(/^\/obras\//, '').replace(/\.jpg$/, '') : '';
+        modalLink.hidden = !slug;
+        if (slug) modalLink.href = '/obra/' + slug;
         modal.classList.add('is-open');
         document.body.style.overflow = 'hidden';
         modalClose.focus();

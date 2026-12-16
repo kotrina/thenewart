@@ -1,0 +1,335 @@
+---
+// Ficha de obra: una página por obra, con su descripción y su papel en la historia.
+// Usa el mismo sistema visual que la portada y las salas (src/styles/interior.css).
+import obras from '../../data/obras.json';
+import salas from '../../data/salas.json';
+import pintores from '../../data/pintores.json';
+import creditos from '../../data/creditos-imagenes.json';
+import '../../styles/interior.css';
+
+export function getStaticPaths() {
+  return obras.map((o) => ({ params: { slug: o.slug } }));
+}
+
+const { slug } = Astro.params;
+const i = obras.findIndex((o) => o.slug === slug);
+const obra = obras[i];
+const anterior = obras[i - 1] ?? null;
+const siguiente = obras[i + 1] ?? null;
+
+const pintorDe = Object.fromEntries(pintores.map((p) => [p.slug, p]));
+const salaDe = Object.fromEntries(salas.map((s) => [s.id, s]));
+const pintor = pintorDe[obra.pintor];
+const sala = salaDe[obra.sala];
+const conImagen = obra.dominioPublico || obra.mostrarImagen === true;
+const src = `/obras/${obra.slug}.jpg`;
+const anioGrande = (String(obra.anio).match(/\d{4}/) || [obra.anio])[0];
+const credito = creditos[obra.slug] ?? {};
+
+let derechos;
+if (obra.slug === 'la-fuente-duchamp') {
+  derechos = `Fotografía de Alfred Stieglitz (1917), la única imagen del original. Obra protegida en España hasta ${pintor.libreDesde}.`;
+} else if (pintor && !pintor.dominioPublico) {
+  derechos = `Obra protegida por derechos de autor en España hasta ${pintor.libreDesde}.`;
+} else {
+  derechos = credito.license === 'CC0' ? 'CC0 (dominio público).' : 'Dominio público.';
+}
+
+const otrasDelPintor = obras.filter((o) => o.pintor === obra.pintor && o.slug !== obra.slug);
+const etiqueta = (o) => `${o.titulo}, ${pintorDe[o.pintor]?.nombre ?? ''}`;
+---
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{obra.titulo}, {pintor.nombre} ({obra.anio}) — 1863</title>
+  <meta name="description" content={obra.descripcion}>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    .obra-hero.canvas-panel { height: 100vh; max-height: none; min-height: 520px; }
+    .obra-hero .painting-stage { padding: 90px 8% 96px; }
+
+    .obra-head { padding: 160px var(--margin) 140px; position: relative; z-index: 1; }
+    .obra-crumb { font-size: 14px; line-height: 18px; color: var(--muted); display: flex; gap: 10px; flex-wrap: wrap; }
+    .obra-crumb a { text-decoration: none; color: var(--ink); opacity: 0.8; }
+    .obra-crumb a:hover, .obra-crumb a:focus-visible { opacity: 1; outline: none; }
+    .obra-year {
+      margin-top: 10px;
+      font-size: clamp(130px, 27vw, 390px);
+      line-height: 0.86;
+      font-weight: 600;
+      letter-spacing: -0.05em;
+      font-variant-numeric: tabular-nums;
+      background-color: #703030;
+      background-image: var(--stripes);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .obra-year-full { font-size: 14px; line-height: 18px; color: var(--muted); margin-top: 10px; }
+    .obra-title {
+      margin-top: 36px;
+      max-width: 15ch;
+      font-size: clamp(40px, 6.4vw, 96px);
+      line-height: 0.98;
+      font-weight: 400;
+      letter-spacing: -0.035em;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+    .obra-author { margin-top: 18px; font-size: clamp(18px, 1.8vw, 24px); line-height: 1.25; color: var(--muted); }
+    .obra-author b { font-weight: 400; color: var(--ink); }
+
+    .obra-block { padding-bottom: 140px; position: relative; z-index: 1; }
+    .obra-block .essay-body { max-width: 520px; font-size: 20px; line-height: 27px; }
+    .obra-block .essay-reading { max-width: 560px; }
+    .obra-role .essay-body { font-size: 24px; line-height: 31px; letter-spacing: -0.5px; max-width: 600px; }
+    .obra-role .essay-reading { max-width: 640px; }
+
+    .obra-data { display: grid; grid-template-columns: 150px 1fr; max-width: 640px; font-size: 15px; line-height: 21px; }
+    .obra-data dt, .obra-data dd { padding: 12px 0; border-top: 1px solid rgba(119, 119, 119, 0.25); }
+    .obra-data dt { color: var(--muted); }
+    .obra-data dd a { text-underline-offset: 3px; }
+    .obra-data .sub { color: var(--muted); }
+
+    .obra-modal .modal-content { display: flex; justify-content: center; max-width: none; height: 100%; max-height: none; overflow: visible; }
+    .obra-modal img { max-width: 100%; max-height: calc(100vh - 80px); object-fit: contain; display: block; }
+
+    @media (max-width: 700px) {
+      .obra-hero.canvas-panel { height: 78vh; min-height: 0; }
+      .obra-hero .painting-stage { padding: 70px 6% 56px; }
+      .obra-head { padding: 90px var(--margin) 90px; }
+      .obra-block { padding-bottom: 90px; }
+      .obra-block .essay-body { font-size: 17px; line-height: 23px; }
+      .obra-role .essay-body { font-size: 20px; line-height: 26px; }
+      .obra-data { grid-template-columns: 110px 1fr; font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="year-backdrop" aria-hidden="true">
+    <div class="year-counter" id="year-counter">{anioGrande}</div>
+  </div>
+
+  <a class="nav-home" href="/">1863</a>
+  <nav class="nav" aria-label="Navegación principal">
+    <a href="/" class="active">Recorrido</a>
+    <a href="/#antecedentes">Explorar</a>
+    <a href="/#epilogo">Colección</a>
+  </nav>
+
+  <article class="canvas-panel obra-hero is-settled" id="obra-hero">
+    <div class="painting-stage" role="button" tabindex="0" aria-label={`Ver ${obra.titulo} a pantalla completa`}>
+      {conImagen ? (
+        <img class="painting-img" src={src} alt={`${obra.titulo}, de ${pintor.nombre}`} decoding="async" fetchpriority="high">
+      ) : (
+        <div class="protected-frame">
+          <span class="protected-label">Obra protegida por derechos de autor</span>
+          <span class="protected-note">Pasará a dominio público en {pintor.libreDesde}.</span>
+        </div>
+      )}
+    </div>
+    <div class="canvas-controls">
+      <div class="caption">
+        <span class="caption-title">{obra.titulo}</span>
+        <span class="caption-meta">{pintor.nombre}, {obra.anio}</span>
+      </div>
+      {conImagen && (
+        <button class="ctrl-disc btn-expand" type="button" aria-label="Ver la obra a pantalla completa">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+        </button>
+      )}
+    </div>
+  </article>
+
+  <header class="obra-head">
+    <div class="obra-crumb">
+      <span>Sala {sala.id}</span>
+      <a href={`/sala/${sala.slug}`}>{sala.nombre}</a>
+      <span>{sala.anios}</span>
+    </div>
+    <div class="obra-year" aria-hidden="true">{anioGrande}</div>
+    {anioGrande !== obra.anio && <div class="obra-year-full">Fecha: {obra.anio}</div>}
+    <h1 class="obra-title">{obra.titulo}</h1>
+    <p class="obra-author"><b>{pintor.nombre}</b> · {pintor.vida} · {pintor.nacionalidad}</p>
+  </header>
+
+  <main>
+    <section class="essay-section obra-block reveal">
+      <div class="essay-rule"></div>
+      <div class="essay-grid">
+        <div class="essay-label">
+          <div class="essay-movement">La obra</div>
+          <div class="essay-years">Qué se ve</div>
+        </div>
+        <div class="essay-reading">
+          <div class="essay-body"><p>{obra.descripcion}</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="essay-section obra-block obra-role reveal">
+      <div class="essay-rule"></div>
+      <div class="essay-grid">
+        <div class="essay-label">
+          <div class="essay-movement">En esta historia</div>
+          <div class="essay-years">{obra.porque}</div>
+        </div>
+        <div class="essay-reading">
+          <div class="essay-body"><p>{obra.papel}</p></div>
+          <a class="pill-btn" href={`/sala/${sala.slug}#${obra.slug}`}>Ver la sala {sala.nombre}</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="essay-section obra-block reveal">
+      <div class="essay-rule"></div>
+      <div class="essay-grid">
+        <div class="essay-label">
+          <div class="essay-movement">Ficha</div>
+          <div class="essay-years">{obra.destacada ? 'Obra destacada' : 'En la colección'}</div>
+        </div>
+        <div class="essay-reading" style="max-width: 640px;">
+          <dl class="obra-data">
+            <dt>Título</dt><dd>{obra.titulo}</dd>
+            <dt>Autor</dt><dd>{pintor.nombre} <span class="sub">({pintor.vida}). {pintor.nacionalidad}.</span></dd>
+            <dt>Fecha</dt><dd>{obra.anio}</dd>
+            <dt>Dónde está</dt><dd>{obra.ubicacion}</dd>
+            <dt>Sala</dt><dd><a href={`/sala/${sala.slug}`}>{sala.nombre}</a> <span class="sub">({sala.anios})</span></dd>
+            {otrasDelPintor.length > 0 && (
+              <>
+                <dt>Del mismo autor</dt>
+                <dd>{otrasDelPintor.map((o, n) => (<>{n > 0 && ', '}<a href={`/obra/${o.slug}`}>{o.titulo}</a></>))}</dd>
+              </>
+            )}
+            <dt>Imagen</dt>
+            <dd>
+              {derechos}{credito.page && <> <a href={credito.page} rel="noopener" target="_blank">Wikimedia Commons</a>.</>}
+              <span class="sub"> Más en <a href="/creditos">créditos</a>.</span>
+            </dd>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sala-foot" style="padding-top: 120px;">
+    <nav class="sala-foot-grid" aria-label="Otras obras">
+      {anterior ? (
+        <a class="sala-foot-link prev" href={`/obra/${anterior.slug}`}>
+          <div class="sala-foot-kicker">← Obra anterior · {anterior.anio}</div>
+          <div class="sala-foot-name">{anterior.titulo}</div>
+          <div class="sala-foot-kicker" style="margin-top: 10px;">{pintorDe[anterior.pintor]?.nombre}</div>
+        </a>
+      ) : (
+        <a class="sala-foot-link prev" href="/">
+          <div class="sala-foot-kicker">← Inicio</div>
+          <div class="sala-foot-name">El recorrido</div>
+        </a>
+      )}
+      {siguiente ? (
+        <a class="sala-foot-link next" href={`/obra/${siguiente.slug}`}>
+          <div class="sala-foot-kicker">Obra siguiente · {siguiente.anio} →</div>
+          <div class="sala-foot-name">{siguiente.titulo}</div>
+          <div class="sala-foot-kicker" style="margin-top: 10px;">{pintorDe[siguiente.pintor]?.nombre}</div>
+        </a>
+      ) : (
+        <a class="sala-foot-link next" href="/#epilogo">
+          <div class="sala-foot-kicker">Fin del recorrido →</div>
+          <div class="sala-foot-name">Volver a 1917</div>
+        </a>
+      )}
+    </nav>
+    <a class="back-link" href={`/sala/${sala.slug}`}>Volver a la sala {sala.nombre}</a>
+  </footer>
+
+  {conImagen && (
+    <div class="modal-backdrop obra-modal" id="modal" role="dialog" aria-modal="true" aria-label={obra.titulo}>
+      <button class="modal-close" type="button" id="modal-close" aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+      <div class="modal-content"><img src={src} alt={`${obra.titulo}, de ${pintor.nombre}`} loading="lazy"></div>
+    </div>
+  )}
+
+  <script is:inline>
+    (function () {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const hero = document.getElementById('obra-hero');
+      const img = hero.querySelector('.painting-img');
+
+      // Fondo del cuadro: su color medio, apagado (como en la portada y las salas)
+      function tint() {
+        try {
+          const c = document.createElement('canvas');
+          c.width = c.height = 24;
+          const ctx = c.getContext('2d', { willReadFrequently: true });
+          ctx.drawImage(img, 0, 0, 24, 24);
+          const d = ctx.getImageData(0, 0, 24, 24).data;
+          let r = 0, g = 0, b = 0, n = 0;
+          for (let i = 0; i < d.length; i += 4) { r += d[i]; g += d[i + 1]; b += d[i + 2]; n++; }
+          r /= n; g /= n; b /= n;
+          const grey = (r + g + b) / 3;
+          const mix = function (v) { return Math.round(v * 0.55 + grey * 0.45); };
+          r = mix(r); g = mix(g); b = mix(b);
+          hero.style.backgroundColor = 'rgb(' + r + ',' + g + ',' + b + ')';
+          hero.classList.toggle('light-ground', 0.2126 * r + 0.7152 * g + 0.0722 * b > 150);
+        } catch (e) { /* se queda el fondo granate */ }
+      }
+      if (img) {
+        if (img.complete && img.naturalWidth) tint();
+        else img.addEventListener('load', tint, { once: true });
+      }
+
+      // Bloques de texto que aparecen al llegar
+      const blocks = Array.from(document.querySelectorAll('.reveal'));
+      if (!reducedMotion && 'IntersectionObserver' in window) {
+        const io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
+          });
+        }, { threshold: 0.15 });
+        blocks.forEach(function (b) { io.observe(b); });
+      } else {
+        blocks.forEach(function (b) { b.classList.add('is-visible'); });
+      }
+
+      // Año de fondo: aparece al dejar atrás el cuadro
+      const backdrop = document.querySelector('.year-backdrop');
+      const head = document.querySelector('.obra-head');
+      function update() {
+        // Solo cuando el año grande de la cabecera ya ha salido de la pantalla
+        const bottom = head.getBoundingClientRect().bottom;
+        const vh = window.innerHeight || 800;
+        const t = Math.max(0, Math.min(1, (vh * 0.5 - bottom) / (vh * 0.5)));
+        backdrop.style.opacity = (0.6 * t).toFixed(3);
+      }
+      let pending = false;
+      window.addEventListener('scroll', function () {
+        if (pending) return;
+        pending = true;
+        requestAnimationFrame(function () { update(); pending = false; });
+      }, { passive: true });
+      update();
+
+      // Cuadro a pantalla completa
+      const modal = document.getElementById('modal');
+      if (!modal) return;
+      const close = document.getElementById('modal-close');
+      const stage = hero.querySelector('.painting-stage');
+      function open() { modal.classList.add('is-open'); document.body.style.overflow = 'hidden'; close.focus(); }
+      function shut() { modal.classList.remove('is-open'); document.body.style.overflow = ''; stage.focus(); }
+      stage.addEventListener('click', open);
+      stage.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+      const btn = hero.querySelector('.btn-expand');
+      if (btn) btn.addEventListener('click', open);
+      close.addEventListener('click', shut);
+      modal.addEventListener('click', function (e) { if (e.target === modal || e.target.classList.contains('modal-content')) shut(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('is-open')) shut(); });
+    })();
+  </script>
+</body>
+</html>
