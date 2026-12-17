@@ -1,0 +1,383 @@
+---
+// Explorar · Evolución de los estilos: mapa temporal de las 13 salas y los pintores clave,
+// con las influencias entre ellos. Datos en salas.json, pintores.json y evolucion.json.
+import salas from '../data/salas.json';
+import pintores from '../data/pintores.json';
+import evolucion from '../data/evolucion.json';
+import '../styles/interior.css';
+
+const Y0 = 1810;
+const Y1 = 1925;
+const W = 1240;
+const PAD_L = 24;
+const PAD_R = 150;
+const TOP = 70;
+const ROW_SALA = 38;
+const ROW_PINTOR = 25;
+
+const x = (year) => PAD_L + ((year - Y0) / (Y1 - Y0)) * (W - PAD_L - PAD_R);
+const primerAnio = (t) => parseInt(String(t).match(/\d{4}/)[0], 10);
+const ultimoAnio = (t) => {
+  const m = String(t).match(/\d{4}/g);
+  return parseInt(m[m.length - 1], 10);
+};
+const pintorDe = Object.fromEntries(pintores.map((p) => [p.slug, p]));
+
+// Filas: cada sala y, detrás, sus pintores clave
+const filas = [];
+let y = TOP;
+for (const sala of salas) {
+  filas.push({
+    id: `sala:${sala.slug}`,
+    tipo: 'sala',
+    nombre: sala.nombre,
+    desde: primerAnio(sala.anios),
+    hasta: ultimoAnio(sala.anios),
+    anios: sala.anios,
+    href: `/sala/${sala.slug}`,
+    y: y + ROW_SALA / 2,
+  });
+  y += ROW_SALA;
+  for (const p of evolucion.pintores.filter((p) => p.trasSala === sala.id)) {
+    const info = pintorDe[p.slug];
+    filas.push({
+      id: `pintor:${p.slug}`,
+      tipo: 'pintor',
+      nombre: info.nombre,
+      vida: info.vida,
+      desde: Math.max(Y0, p.activo[0]),
+      hasta: Math.min(Y1, p.activo[1]),
+      corta: p.activo[1] > Y1,
+      clave: p.clave,
+      href: `/obra/${p.obra}`,
+      y: y + ROW_PINTOR / 2,
+    });
+    y += ROW_PINTOR;
+  }
+}
+const H = y + 30;
+const nodo = Object.fromEntries(filas.map((f) => [f.id, f]));
+
+const aristas = evolucion.influencias.map((inf, i) => {
+  const de = nodo[inf.de];
+  const a = nodo[inf.a];
+  if (!de || !a) throw new Error(`Influencia con nodo desconocido: ${inf.de} → ${inf.a}`);
+  const x1 = x(inf.desde);
+  const y1 = de.y;
+  const x2 = x(a.tipo === 'pintor' ? a.clave : a.desde) - (a.tipo === 'pintor' ? 7 : 2);
+  const y2 = a.y;
+  const dx = Math.max(40, (x2 - x1) * 0.55);
+  return {
+    ...inf,
+    i,
+    deNombre: de.nombre,
+    aNombre: a.nombre,
+    deHref: de.href,
+    aHref: a.href,
+    d: `M ${x1.toFixed(1)} ${y1} C ${(x1 + dx).toFixed(1)} ${y1}, ${(x2 - dx).toFixed(1)} ${y2}, ${x2.toFixed(1)} ${y2}`,
+    x1,
+    y1,
+  };
+});
+
+const decadas = [];
+for (let d = 1810; d <= 1920; d += 10) decadas.push(d);
+
+const lista = [...aristas].sort((a, b) => a.desde - b.desde);
+---
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Evolución de los estilos (1814–1924) — 1863</title>
+  <meta name="description" content="Mapa de cómo se pasa de un estilo a otro entre 1814 y 1924: cuándo vive cada movimiento, qué pintores lo empujan y de dónde le llegan las ideas.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    .evo-head { padding: 150px var(--margin) 70px; position: relative; z-index: 1; }
+    .evo-head .essay-body { margin-top: 40px; }
+    .evo-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 28px;
+      padding: 0 var(--margin) 24px;
+      font-size: 13px;
+      line-height: 18px;
+      color: var(--muted);
+    }
+    .evo-legend span { display: inline-flex; align-items: center; gap: 8px; }
+    .evo-legend svg { flex-shrink: 0; }
+
+    .evo-chart { position: relative; z-index: 1; overflow-x: auto; overflow-y: hidden; padding: 0 var(--margin); -webkit-overflow-scrolling: touch; }
+    .evo-chart svg { display: block; width: 100%; min-width: 1080px; height: auto; font-family: inherit; }
+
+    .evo-grid line { stroke: rgba(119, 119, 119, 0.18); stroke-width: 1; }
+    .evo-grid text { fill: var(--muted); font-size: 12px; font-weight: 300; font-variant-numeric: tabular-nums; }
+    .evo-1863 line { stroke: #8c3a3a; stroke-width: 1.5; }
+    .evo-1863 text { fill: #c46a6a; font-size: 12px; font-weight: 600; }
+
+    .evo-edge path { fill: none; stroke: rgba(239, 238, 238, 0.32); stroke-width: 1.3; transition: stroke 200ms ease, opacity 200ms ease, stroke-width 200ms ease; }
+    .evo-edge.reaccion path { stroke: rgba(196, 106, 106, 0.6); stroke-dasharray: 5 4; }
+    .evo-edge circle { fill: rgba(239, 238, 238, 0.5); }
+    .evo-edge.reaccion circle { fill: rgba(196, 106, 106, 0.8); }
+
+    .evo-node { cursor: pointer; outline: none; }
+    .evo-node text { transition: fill 200ms ease, opacity 200ms ease; }
+    .evo-node .bar { transition: opacity 200ms ease; }
+    .evo-node.sala text { fill: var(--ink); font-size: 14px; font-weight: 400; letter-spacing: -0.2px; }
+    .evo-node.sala .anios { fill: var(--muted); font-size: 12px; font-weight: 300; }
+    .evo-node.pintor text { fill: #bdbdbd; font-size: 12.5px; font-weight: 300; }
+    .evo-node.pintor .life { stroke: rgba(189, 189, 189, 0.45); stroke-width: 1.5; }
+    .evo-node.pintor .dot { fill: var(--ink); }
+    .evo-node .hit { fill: transparent; }
+    .evo-node:hover .bar, .evo-node:focus-visible .bar { opacity: 1; }
+    .evo-node:focus-visible .hit { stroke: var(--ink); stroke-width: 1; stroke-dasharray: 3 3; }
+
+    /* Al señalar un nodo: se iluminan sus conexiones y se apaga el resto */
+    svg.is-focus .evo-edge { opacity: 0.08; }
+    svg.is-focus .evo-edge.on { opacity: 1; }
+    svg.is-focus .evo-edge.on path { stroke: var(--ink); stroke-width: 2; }
+    svg.is-focus .evo-edge.reaccion.on path { stroke: #e08a8a; }
+    svg.is-focus .evo-edge.on circle { fill: var(--ink); }
+    svg.is-focus .evo-node { opacity: 0.28; transition: opacity 200ms ease; }
+    svg.is-focus .evo-node.on { opacity: 1; }
+
+    .evo-panel {
+      position: fixed;
+      left: var(--margin);
+      bottom: 30px;
+      z-index: 20;
+      width: min(420px, calc(100vw - 2 * var(--margin)));
+      padding: 20px 22px;
+      background: rgba(28, 4, 4, 0.96);
+      border: 1px solid rgba(153, 153, 153, 0.35);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 180ms ease, transform 180ms ease;
+    }
+    .evo-panel.is-open { opacity: 1; transform: none; }
+    .evo-panel-kicker { font-size: 12px; line-height: 16px; color: var(--muted); }
+    .evo-panel-title { margin-top: 4px; font-size: 22px; line-height: 26px; font-weight: 400; letter-spacing: -0.4px; }
+    .evo-panel ul { list-style: none; margin-top: 14px; }
+    .evo-panel li { padding: 8px 0; border-top: 1px solid rgba(119, 119, 119, 0.25); font-size: 13.5px; line-height: 18px; color: #d6d6d6; }
+    .evo-panel li b { font-weight: 400; color: var(--ink); }
+    .evo-panel li .dir { color: var(--muted); }
+    .evo-panel-hint { margin-top: 12px; font-size: 12px; color: var(--muted); }
+
+    .evo-hint-scroll { display: none; padding: 10px var(--margin) 0; font-size: 12px; color: var(--muted); }
+
+    .evo-list { padding-top: 140px; padding-bottom: 60px; position: relative; z-index: 1; }
+    .evo-list ol { list-style: none; }
+    .evo-list li { padding: 14px 0; border-top: 1px solid rgba(119, 119, 119, 0.25); display: grid; grid-template-columns: 64px 1fr; gap: 14px; }
+    .evo-list .yr { font-size: 14px; line-height: 20px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .evo-list .pair { font-size: 15px; line-height: 20px; }
+    .evo-list .pair a { text-decoration: none; }
+    .evo-list .pair a:hover, .evo-list .pair a:focus-visible { text-decoration: underline; text-underline-offset: 3px; outline: none; }
+    .evo-list .arrow { color: var(--muted); padding: 0 6px; }
+    .evo-list .tag { margin-left: 8px; font-size: 12px; color: #c46a6a; }
+    .evo-list .why { margin-top: 4px; font-size: 14px; line-height: 19px; color: var(--muted); }
+    .evo-list .essay-reading { max-width: 640px; }
+
+    @media (max-width: 900px) {
+      .evo-hint-scroll { display: block; }
+    }
+    @media (max-width: 700px) {
+      .evo-head { padding: 100px var(--margin) 50px; }
+      .evo-panel { bottom: 16px; }
+      .evo-list { padding-top: 90px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="nav-home" href="/">1863</a>
+  <nav class="nav" aria-label="Navegación principal">
+    <a href="/">Recorrido</a>
+    <a href="/evolucion" class="active" aria-current="page">Explorar</a>
+    <a href="/#epilogo">Colección</a>
+  </nav>
+
+  <header class="evo-head">
+    <div class="sala-kicker"><span>Explorar</span><span>13 salas · {evolucion.pintores.length} pintores · {aristas.length} conexiones</span></div>
+    <h1 class="sala-title">Evolución</h1>
+    <div class="sala-years">1814–1924</div>
+    <div class="essay-body">
+      <p>Cada estilo nace de otro o contra otro. Este mapa muestra cuándo vive cada movimiento, qué pintores lo empujan y de dónde le llegan las ideas.</p>
+      <p>Pasa por encima de un movimiento o de un pintor para ver sus conexiones. Púlsalo para ir a su sala o a su obra clave.</p>
+    </div>
+  </header>
+
+  <div class="evo-legend" aria-hidden="true">
+    <span><svg width="34" height="10"><rect x="0" y="1" width="34" height="8" rx="1" fill="url(#rayas)"/></svg>Movimiento (sala)</span>
+    <span><svg width="34" height="10"><line x1="0" y1="5" x2="34" y2="5" stroke="rgba(189,189,189,.6)" stroke-width="1.5"/><circle cx="20" cy="5" r="4" fill="#efeeee"/></svg>Pintor: años de actividad y obra clave</span>
+    <span><svg width="34" height="10"><line x1="0" y1="5" x2="34" y2="5" stroke="rgba(239,238,238,.6)" stroke-width="1.5"/></svg>Influencia</span>
+    <span><svg width="34" height="10"><line x1="0" y1="5" x2="34" y2="5" stroke="#c46a6a" stroke-width="1.5" stroke-dasharray="5 4"/></svg>Reacción en contra</span>
+  </div>
+
+  <div class="evo-chart">
+    <svg id="evo" viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="evo-title evo-desc">
+      <title id="evo-title">Mapa de la evolución de los estilos, de 1814 a 1924</title>
+      <desc id="evo-desc">Cronología de las 13 salas y de los pintores clave, con flechas de influencia. La misma información aparece en la lista que sigue al mapa.</desc>
+      <defs>
+        <pattern id="rayas" width="8" height="8" patternUnits="userSpaceOnUse">
+          <rect width="8" height="2" y="0" fill="#481919"/>
+          <rect width="8" height="2" y="2" fill="#8c3a3a"/>
+          <rect width="8" height="2" y="4" fill="#2d0a0a"/>
+          <rect width="8" height="2" y="6" fill="#703030"/>
+        </pattern>
+      </defs>
+
+      <g class="evo-grid">
+        {decadas.map((d) => (
+          <>
+            <line x1={x(d)} x2={x(d)} y1={TOP - 26} y2={H - 10} />
+            <text x={x(d) + 4} y={TOP - 34}>{d}</text>
+          </>
+        ))}
+      </g>
+      <g class="evo-1863">
+        <line x1={x(1863)} x2={x(1863)} y1={TOP - 52} y2={H - 10} />
+        <text x={x(1863) + 5} y={TOP - 54}>1863</text>
+      </g>
+
+      <g class="evo-edges">
+        {aristas.map((e) => (
+          <g class={`evo-edge ${e.tipo}`} data-from={e.de} data-to={e.a}>
+            <path d={e.d} />
+            <circle cx={e.x1} cy={e.y1} r="2.5" />
+            <polygon points="0,-4 7,0 0,4" transform={`translate(${e.d.split(' ').slice(-2)[0]},${e.d.split(' ').slice(-1)[0]}) translate(-6,0)`} class="tip" fill={e.tipo === 'reaccion' ? 'rgba(196,106,106,.8)' : 'rgba(239,238,238,.55)'} />
+          </g>
+        ))}
+      </g>
+
+      <g class="evo-nodes">
+        {filas.map((f) => (
+          f.tipo === 'sala' ? (
+            <a class="evo-node sala" href={f.href} data-id={f.id} aria-label={`${f.nombre}, ${f.anios}. Ver la sala`}>
+              <rect class="hit" x={x(f.desde) - 4} y={f.y - 22} width={Math.max(150, x(f.hasta) - x(f.desde)) + 8} height="34" />
+              <rect class="bar" x={x(f.desde)} y={f.y - 3} width={Math.max(4, x(f.hasta) - x(f.desde))} height="13" rx="1" fill="url(#rayas)" opacity="0.92" />
+              <text x={x(f.desde)} y={f.y - 7}>{f.nombre} <tspan class="anios" dx="6">{f.anios}</tspan></text>
+            </a>
+          ) : (
+            <a class="evo-node pintor" href={f.href} data-id={f.id} aria-label={`${f.nombre} (${f.vida}). Ver su obra clave`}>
+              <rect class="hit" x={x(f.desde) - 4} y={f.y - 16} width={Math.max(140, x(f.hasta) - x(f.desde)) + 8} height="26" />
+              <line class="life" x1={x(f.desde)} x2={x(f.hasta)} y1={f.y + 3} y2={f.y + 3} />
+              <circle class="dot" cx={x(f.clave)} cy={f.y + 3} r="4.5" />
+              <text x={x(f.clave) + 9} y={f.y - 3}>{f.nombre}</text>
+            </a>
+          )
+        ))}
+      </g>
+    </svg>
+  </div>
+  <p class="evo-hint-scroll">Desliza el mapa hacia los lados para recorrer los años.</p>
+
+  <section class="essay-section evo-list" aria-labelledby="evo-list-title">
+    <div class="essay-rule"></div>
+    <div class="essay-grid">
+      <div class="essay-label">
+        <div class="essay-movement">Las conexiones</div>
+        <div class="essay-years">Por orden cronológico</div>
+      </div>
+      <div class="essay-reading">
+        <h2 class="essay-title" id="evo-list-title">De dónde viene cada estilo</h2>
+        <ol>
+          {lista.map((e) => (
+            <li>
+              <span class="yr">{e.desde}</span>
+              <div>
+                <div class="pair">
+                  <a href={e.deHref}>{e.deNombre}</a><span class="arrow" aria-label="influye en">→</span><a href={e.aHref}>{e.aNombre}</a>
+                  {e.tipo === 'reaccion' && <span class="tag">reacción en contra</span>}
+                </div>
+                <div class="why">{e.motivo}</div>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <footer class="sala-foot" style="padding-top: 100px;">
+    <a class="back-link" href="/">Volver al recorrido</a>
+  </footer>
+
+  <div class="evo-panel" id="evo-panel" aria-live="polite">
+    <div class="evo-panel-kicker" id="evo-panel-kicker"></div>
+    <div class="evo-panel-title" id="evo-panel-title"></div>
+    <ul id="evo-panel-list"></ul>
+    <div class="evo-panel-hint" id="evo-panel-hint"></div>
+  </div>
+
+  <script is:inline define:vars={{ aristas: aristas.map(({ de, a, motivo, tipo, deNombre, aNombre }) => ({ de, a, motivo, tipo, deNombre, aNombre })), meta: Object.fromEntries(filas.map((f) => [f.id, { nombre: f.nombre, tipo: f.tipo, extra: f.tipo === 'sala' ? f.anios : f.vida }])) }}>
+    (function () {
+      const svg = document.getElementById('evo');
+      const panel = document.getElementById('evo-panel');
+      const kicker = document.getElementById('evo-panel-kicker');
+      const title = document.getElementById('evo-panel-title');
+      const list = document.getElementById('evo-panel-list');
+      const hint = document.getElementById('evo-panel-hint');
+      const nodes = Array.from(svg.querySelectorAll('.evo-node'));
+      const edges = Array.from(svg.querySelectorAll('.evo-edge'));
+
+      function show(id) {
+        const vecinos = new Set([id]);
+        edges.forEach(function (e) {
+          const on = e.dataset.from === id || e.dataset.to === id;
+          e.classList.toggle('on', on);
+          if (on) { vecinos.add(e.dataset.from); vecinos.add(e.dataset.to); }
+        });
+        nodes.forEach(function (n) { n.classList.toggle('on', vecinos.has(n.dataset.id)); });
+        svg.classList.add('is-focus');
+
+        const m = meta[id];
+        kicker.textContent = (m.tipo === 'sala' ? 'Movimiento · ' : 'Pintor · ') + m.extra;
+        title.textContent = m.nombre;
+        list.textContent = '';
+        const propias = aristas.filter(function (a) { return a.de === id || a.a === id; });
+        propias.forEach(function (a) {
+          const li = document.createElement('li');
+          const head = document.createElement('div');
+          const b = document.createElement('b');
+          const dir = document.createElement('span');
+          dir.className = 'dir';
+          if (a.a === id) { dir.textContent = (a.tipo === 'reaccion' ? 'Reacciona contra ' : 'Viene de '); b.textContent = a.deNombre; }
+          else { dir.textContent = (a.tipo === 'reaccion' ? 'Provoca la reacción de ' : 'Influye en '); b.textContent = a.aNombre; }
+          head.appendChild(dir); head.appendChild(b);
+          const why = document.createElement('div');
+          why.textContent = a.motivo;
+          li.appendChild(head); li.appendChild(why);
+          list.appendChild(li);
+        });
+        hint.textContent = m.tipo === 'sala' ? 'Pulsa para ver la sala.' : 'Pulsa para ver su obra clave.';
+        panel.classList.add('is-open');
+      }
+      function hide() {
+        svg.classList.remove('is-focus');
+        edges.forEach(function (e) { e.classList.remove('on'); });
+        nodes.forEach(function (n) { n.classList.remove('on'); });
+        panel.classList.remove('is-open');
+      }
+
+      const touch = window.matchMedia('(hover: none)').matches;
+      let tocado = null;
+      nodes.forEach(function (n) {
+        n.addEventListener('mouseenter', function () { show(n.dataset.id); });
+        n.addEventListener('mouseleave', hide);
+        n.addEventListener('focus', function () { show(n.dataset.id); });
+        n.addEventListener('blur', hide);
+        // En pantallas táctiles, el primer toque enseña las conexiones y el segundo abre la página
+        n.addEventListener('click', function (ev) {
+          if (!touch) return;
+          if (tocado !== n) { ev.preventDefault(); tocado = n; show(n.dataset.id); }
+        });
+      });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
+    })();
+  </script>
+</body>
+</html>

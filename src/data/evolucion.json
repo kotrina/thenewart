@@ -1,0 +1,42 @@
+{
+  "_nota": "Diagrama de /evolucion. Las salas salen de salas.json (años y nombre). Cada pintor va en la fila que sigue a su sala ('trasSala'); 'activo' es su etapa como pintor, 'clave' el año del punto que se marca y 'obra' la ficha a la que lleva. Cada influencia va de 'de' a 'a' (sala:<slug> o pintor:<slug>), sale en el año 'desde' y llega al inicio del destino; 'tipo' es 'influencia' o 'reaccion'.",
+  "pintores": [
+    { "slug": "ingres", "trasSala": "01", "activo": [1800, 1867], "clave": 1814, "obra": "la-gran-odalisca-ingres" },
+    { "slug": "delacroix", "trasSala": "01", "activo": [1822, 1863], "clave": 1830, "obra": "la-libertad-guiando-al-pueblo-delacroix" },
+    { "slug": "gustave-courbet", "trasSala": "03", "activo": [1840, 1877], "clave": 1849, "obra": "un-entierro-en-ornans-courbet" },
+    { "slug": "claude-monet", "trasSala": "05", "activo": [1858, 1926], "clave": 1872, "obra": "impresion-sol-naciente-monet" },
+    { "slug": "georges-seurat", "trasSala": "06", "activo": [1878, 1891], "clave": 1884, "obra": "tarde-de-domingo-en-la-isla-de-la-grande-jatte-seurat" },
+    { "slug": "paul-cezanne", "trasSala": "06", "activo": [1859, 1906], "clave": 1904, "obra": "la-montana-sainte-victoire-cezanne" },
+    { "slug": "vincent-van-gogh", "trasSala": "06", "activo": [1880, 1890], "clave": 1889, "obra": "la-noche-estrellada-gogh" },
+    { "slug": "paul-gauguin", "trasSala": "06", "activo": [1873, 1903], "clave": 1888, "obra": "la-vision-despues-del-sermon-gauguin" },
+    { "slug": "edvard-munch", "trasSala": "07", "activo": [1880, 1944], "clave": 1893, "obra": "el-grito-munch" },
+    { "slug": "henri-matisse", "trasSala": "08", "activo": [1890, 1954], "clave": 1905, "obra": "mujer-con-sombrero-matisse" },
+    { "slug": "pablo-picasso", "trasSala": "10", "activo": [1900, 1973], "clave": 1907, "obra": "les-demoiselles-d-avignon-picasso" },
+    { "slug": "vasili-kandinsky", "trasSala": "12", "activo": [1896, 1944], "clave": 1911, "obra": "impresion-iii-concierto-kandinsky" },
+    { "slug": "marcel-duchamp", "trasSala": "13", "activo": [1908, 1968], "clave": 1912, "obra": "desnudo-bajando-una-escalera-n-o-2-duchamp" }
+  ],
+  "influencias": [
+    { "de": "pintor:ingres", "a": "sala:academicismo", "desde": 1814, "tipo": "influencia", "motivo": "La línea limpia y el acabado de Ingres son el modelo que defiende la Academia." },
+    { "de": "pintor:delacroix", "a": "sala:impresionismo", "desde": 1830, "tipo": "influencia", "motivo": "Los impresionistas estudian cómo combinaba Delacroix los colores." },
+    { "de": "pintor:delacroix", "a": "pintor:georges-seurat", "desde": 1830, "tipo": "influencia", "motivo": "Seurat analiza el color de Delacroix antes de inventar su técnica de puntos." },
+    { "de": "sala:academicismo", "a": "sala:realismo-y-barbizon", "desde": 1845, "tipo": "reaccion", "motivo": "Courbet se niega a pintar dioses y héroes, como pedía la Academia." },
+    { "de": "pintor:gustave-courbet", "a": "sala:manet", "desde": 1849, "tipo": "influencia", "motivo": "Manet toma de Courbet la idea de pintar su propio tiempo a gran escala." },
+    { "de": "sala:academicismo", "a": "sala:manet", "desde": 1858, "tipo": "reaccion", "motivo": "El Salón rechaza a Manet, y él responde a las Venus académicas con Olympia." },
+    { "de": "sala:manet", "a": "sala:impresionismo", "desde": 1866, "tipo": "influencia", "motivo": "Los futuros impresionistas se reúnen alrededor de Manet en París." },
+    { "de": "sala:impresionismo", "a": "sala:postimpresionismo", "desde": 1880, "tipo": "influencia", "motivo": "Seurat, Cézanne, Van Gogh y Gauguin parten del impresionismo y cada uno busca su camino." },
+    { "de": "pintor:claude-monet", "a": "pintor:vasili-kandinsky", "desde": 1890, "tipo": "influencia", "motivo": "Kandinsky contó que un cuadro de Monet le hizo pensar que el objeto podía no ser necesario." },
+    { "de": "pintor:paul-gauguin", "a": "sala:simbolismo-y-nabis", "desde": 1888, "tipo": "influencia", "motivo": "Sérusier pinta El talismán siguiendo los consejos de Gauguin, y así nacen los nabis." },
+    { "de": "pintor:paul-gauguin", "a": "sala:fauvismo", "desde": 1895, "tipo": "influencia", "motivo": "Los fauves heredan sus colores planos y arbitrarios." },
+    { "de": "pintor:vincent-van-gogh", "a": "sala:fauvismo", "desde": 1889, "tipo": "influencia", "motivo": "El color intenso y la pincelada de Van Gogh marcan a Matisse, Derain y Vlaminck." },
+    { "de": "pintor:vincent-van-gogh", "a": "sala:expresionismo", "desde": 1890, "tipo": "influencia", "motivo": "Los pintores de Die Brücke admiran cómo expresa sus emociones con el trazo." },
+    { "de": "pintor:edvard-munch", "a": "sala:expresionismo", "desde": 1893, "tipo": "influencia", "motivo": "Munch pinta la angustia interior, el gran tema de los expresionistas alemanes." },
+    { "de": "pintor:paul-cezanne", "a": "sala:cubismo", "desde": 1904, "tipo": "influencia", "motivo": "Picasso y Braque parten de sus planos de color para construir el cubismo." },
+    { "de": "pintor:henri-matisse", "a": "pintor:pablo-picasso", "desde": 1906, "tipo": "influencia", "motivo": "La alegría de vivir de Matisse empuja a Picasso a pintar Les Demoiselles d'Avignon." },
+    { "de": "pintor:georges-seurat", "a": "sala:futurismo", "desde": 1886, "tipo": "influencia", "motivo": "Balla y Boccioni empiezan pintando con pinceladas divididas, herederas de la técnica de Seurat." },
+    { "de": "sala:cubismo", "a": "sala:futurismo", "desde": 1908, "tipo": "influencia", "motivo": "Los futuristas viajan a París en 1911 y adoptan la fragmentación cubista." },
+    { "de": "sala:cubismo", "a": "sala:abstraccion", "desde": 1909, "tipo": "influencia", "motivo": "Mondrian y Malevich pasan por el cubismo antes de llegar a la abstracción." },
+    { "de": "sala:expresionismo", "a": "pintor:vasili-kandinsky", "desde": 1906, "tipo": "influencia", "motivo": "Kandinsky llega a la abstracción desde Der Blaue Reiter." },
+    { "de": "sala:cubismo", "a": "pintor:marcel-duchamp", "desde": 1910, "tipo": "influencia", "motivo": "Duchamp parte del cubismo para pintar el Desnudo bajando una escalera." },
+    { "de": "pintor:marcel-duchamp", "a": "sala:epilogo-dada", "desde": 1913, "tipo": "influencia", "motivo": "En 1917, con La fuente, Duchamp cambia la pregunta: ya no es cómo pintar, sino qué es arte." }
+  ]
+}

@@ -25,7 +25,7 @@ Es pública, para compartir con todo el mundo. Habrá dominio propio y se desple
 - Raúl quiere un diseño **visualmente muy potente**: el diseño es prioritario.
 - La fecha debe tener mucha presencia, para que se perciba el paso del tiempo.
 - Al pulsar una obra se abre una ficha ampliada; "Ver la sala" llevará a la página de cada movimiento (aún no existe).
-- **Explorar no lleva a ningún sitio todavía.** Se dejó para más adelante a petición de Raúl.
+- **Explorar** lleva a `/evolucion`, el mapa de la evolución de los estilos (salas, pintores clave e influencias, en `src/data/evolucion.json`). El muro de obras con filtros sigue pendiente.
 
 ## Textos de la historia
 
@@ -52,6 +52,8 @@ Los textos de cada capítulo de la portada los redactó Claude y Raúl los dio p
 ## Estructura
 
 - `src/pages/index.astro`: portada.
+- `src/pages/sala/[slug].astro`, `src/pages/obra/[slug].astro`, `src/pages/evolucion.astro`: sala, ficha de obra y mapa de evolución. Estilos comunes en `src/styles/interior.css`.
+- Los textos de cada capítulo están en la portada y en `salas.json` (los usa la sala): al cambiarlos, hay que cambiar los dos.
 - `src/data/salas.json`, `obras.json`, `pintores.json`: datos.
 - `src/data/creditos-imagenes.json`: origen de cada imagen.
 - `public/obras/`: imágenes reales de las obras.
